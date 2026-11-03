@@ -6,9 +6,10 @@ import { BELLBRAY_CONFIG } from '../data/bellbrayData';
 
 interface NavbarProps {
   onOpenAssessment: () => void;
+  onOpenLaunch?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment, onOpenLaunch }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
@@ -267,7 +268,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
                 </div>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 space-y-2">
                 <button
                   onClick={() => {
                     setMenuOpen(false);
@@ -277,6 +278,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
                 >
                   Request an Asset Assessment
                 </button>
+
+                {onOpenLaunch && (
+                  <button
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onOpenLaunch();
+                    }}
+                    className="w-full py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 hover:border-[#F5A623] text-[#F5A623] font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer font-mono"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Launch Ceremony Mode</span>
+                  </button>
+                )}
               </div>
             </div>
           </div>

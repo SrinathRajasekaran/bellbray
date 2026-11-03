@@ -1,10 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, MessageSquare, ShieldCheck } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageSquare, ShieldCheck, Sparkles } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { BELLBRAY_CONFIG } from '../data/bellbrayData';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onOpenLaunch?: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpenLaunch }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -154,6 +158,15 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-6">
+            {onOpenLaunch && (
+              <button
+                onClick={onOpenLaunch}
+                className="inline-flex items-center gap-1.5 text-[#F5A623] hover:text-[#FFD700] transition-colors cursor-pointer font-mono font-semibold"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Launch Ceremony Screen</span>
+              </button>
+            )}
             <span>Fiduciary Asset Stewardship</span>
             <button
               onClick={scrollToTop}
