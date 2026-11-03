@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Phone, MessageSquare, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Phone, MessageSquare, Menu, X, ArrowUpRight, Mail, MapPin } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { BELLBRAY_CONFIG } from '../data/bellbrayData';
 
@@ -10,7 +10,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -21,45 +21,50 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile drawer on route change
+  // Close menu on route change
   useEffect(() => {
-    setMobileMenuOpen(false);
+    setMenuOpen(false);
   }, [location.pathname]);
 
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Assets We Care For', path: '/assets' },
-    { name: 'How We Care', path: '/how-we-care' },
-    { name: 'Services', path: '/services' },
-    { name: 'For Owners', path: '/for-owners' },
-    { name: 'Portfolio Care', path: '/portfolio-care' },
-    { name: 'Insights', path: '/insights' },
-    { name: 'Contact', path: '/contact' },
+  const menuItems = [
+    { num: '01', name: 'Home', path: '/', desc: 'Overview, process & asset status' },
+    { num: '02', name: 'About Bellbray', path: '/about', desc: 'Philosophy, standards & local anchor' },
+    { num: '03', name: 'Assets We Care For', path: '/assets', desc: 'Land, Residential, Commercial, Industrial' },
+    { num: '04', name: 'How We Care', path: '/how-we-care', desc: 'The 6-stage operational discipline' },
+    { num: '05', name: 'Services', path: '/services', desc: 'The 6 specialized asset management capabilities' },
+    { num: '06', name: 'For Owners', path: '/for-owners', desc: 'NRI, overseas, and out-of-station solutions' },
+    { num: '07', name: 'Levels of Care', path: '/portfolio-care', desc: 'Asset Watch, Care, Stewardship tiers' },
+    { num: '08', name: 'Insights & Guides', path: '/insights', desc: 'Practical checklists & property preservation' },
+    { num: '09', name: 'Contact & Hub', path: '/contact', desc: 'Tirupur & Coimbatore operational center' },
   ];
 
   return (
     <>
-      {/* Institutional Top Bar */}
-      <div className="bg-[#050505] border-b border-neutral-800/80 text-[11px] text-neutral-400 py-1.5 px-4 sm:px-6">
+      {/* Top Utility Strip */}
+      <div className="bg-neutral-900 text-[11px] text-neutral-300 py-1.5 px-4 sm:px-6 border-b border-neutral-800">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 text-neutral-300 font-mono">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F5A623] animate-pulse"></span>
-              REGIONAL OPERATING HUB:
-            </span>
-            <span className="font-semibold text-white tracking-wide">
-              Avinashi · Tirupur · Coimbatore, Tamil Nadu
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#F5A623] animate-pulse"></span>
+            <span className="font-mono text-neutral-400 uppercase">OPERATIONAL REGION:</span>
+            <span className="font-semibold text-white">
+              Tirupur · Coimbatore, Tamil Nadu
             </span>
           </div>
 
-          <div className="flex items-center gap-5 ml-auto">
+          <div className="flex items-center gap-6 ml-auto">
+            <a
+              href={`mailto:${BELLBRAY_CONFIG.contact.email}`}
+              className="hidden sm:inline-flex items-center gap-1.5 text-neutral-300 hover:text-[#F5A623] transition-colors"
+            >
+              <Mail className="w-3 h-3 text-[#F5A623]" />
+              <span>{BELLBRAY_CONFIG.contact.email}</span>
+            </a>
             <a
               href={`tel:${BELLBRAY_CONFIG.contact.phone.replace(/\s+/g, '')}`}
-              className="inline-flex items-center gap-1.5 text-neutral-300 hover:text-[#F5A623] transition-colors"
+              className="inline-flex items-center gap-1.5 text-neutral-300 hover:text-[#F5A623] transition-colors font-mono"
             >
               <Phone className="w-3 h-3 text-[#F5A623]" />
-              <span className="font-mono">{BELLBRAY_CONFIG.contact.phoneDisplay}</span>
+              <span>{BELLBRAY_CONFIG.contact.phoneDisplay}</span>
             </a>
             <a
               href={`https://wa.me/${BELLBRAY_CONFIG.contact.whatsapp}`}
@@ -68,116 +73,191 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
               className="inline-flex items-center gap-1.5 text-[#25D366] hover:text-white transition-colors"
             >
               <MessageSquare className="w-3 h-3" />
-              <span>WhatsApp Direct</span>
+              <span>WhatsApp</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Main Sticky Navbar */}
+      {/* Main Menu Bar Header */}
       <header
-        className={`sticky top-0 z-40 transition-all duration-300 ${
+        className={`sticky top-0 z-40 transition-all duration-300 bg-white ${
           isScrolled
-            ? 'bg-[#0A0A0A]/95 backdrop-blur-md border-b border-neutral-800/90 shadow-xl shadow-black/40 py-3'
-            : 'bg-[#0A0A0A] border-b border-neutral-800/50 py-4'
+            ? 'shadow-md border-b border-neutral-200/80 py-3'
+            : 'border-b border-neutral-200 py-4'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
-          {/* Logo */}
-          <BrandLogo variant="full" />
+          {/* Authentic Logo */}
+          <BrandLogo variant="full" size="md" />
 
-          {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-1">
-            {navLinks.map((item) => (
-              <NavLink
-                key={item.name}
-                to={item.path}
-                className={({ isActive }) =>
-                  `px-3 py-1.5 text-xs font-semibold tracking-wider uppercase transition-colors rounded-md ${
-                    isActive
-                      ? 'text-[#F5A623] bg-neutral-900/90 border border-neutral-800'
-                      : 'text-neutral-300 hover:text-white hover:bg-neutral-900/50'
-                  }`
-                }
-              >
-                {item.name}
-              </NavLink>
-            ))}
-          </nav>
+          {/* Quick Jump Links on Large Desktop */}
+          <div className="hidden lg:flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-neutral-700">
+            <NavLink
+              to="/assets"
+              className={({ isActive }) =>
+                `px-3 py-1.5 rounded-md transition-colors hover:text-black hover:bg-neutral-100 ${
+                  isActive ? 'text-[#F5A623] font-bold' : ''
+                }`
+              }
+            >
+              Assets
+            </NavLink>
+            <NavLink
+              to="/how-we-care"
+              className={({ isActive }) =>
+                `px-3 py-1.5 rounded-md transition-colors hover:text-black hover:bg-neutral-100 ${
+                  isActive ? 'text-[#F5A623] font-bold' : ''
+                }`
+              }
+            >
+              How We Care
+            </NavLink>
+            <NavLink
+              to="/services"
+              className={({ isActive }) =>
+                `px-3 py-1.5 rounded-md transition-colors hover:text-black hover:bg-neutral-100 ${
+                  isActive ? 'text-[#F5A623] font-bold' : ''
+                }`
+              }
+            >
+              Services
+            </NavLink>
+            <NavLink
+              to="/for-owners"
+              className={({ isActive }) =>
+                `px-3 py-1.5 rounded-md transition-colors hover:text-black hover:bg-neutral-100 ${
+                  isActive ? 'text-[#F5A623] font-bold' : ''
+                }`
+              }
+            >
+              For Owners
+            </NavLink>
+          </div>
 
-          {/* Action CTAs */}
-          <div className="hidden lg:flex items-center gap-3">
+          {/* Action CTAs + Menu Bar Button */}
+          <div className="flex items-center gap-3">
             <a
               href={`tel:${BELLBRAY_CONFIG.contact.phone.replace(/\s+/g, '')}`}
-              className="px-3.5 py-2 text-xs font-bold text-neutral-200 hover:text-white bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 rounded-md transition-all uppercase tracking-wider flex items-center gap-1.5"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-neutral-900 bg-neutral-100 hover:bg-neutral-200 rounded-lg transition-colors uppercase tracking-wider"
             >
               <Phone className="w-3.5 h-3.5 text-[#F5A623]" />
-              <span>Talk to Bellbray</span>
+              <span>Talk to Us</span>
             </a>
 
             <button
               onClick={onOpenAssessment}
-              className="px-4 py-2 text-xs font-extrabold text-black bg-[#F5A623] hover:bg-[#E09618] rounded-md shadow-md shadow-[#F5A623]/20 transition-all uppercase tracking-wider flex items-center gap-1.5 cursor-pointer hover:-translate-y-0.5"
+              className="px-4 py-2 text-xs font-extrabold text-black bg-[#F5A623] hover:bg-[#E09618] rounded-lg shadow-sm transition-all uppercase tracking-wider flex items-center gap-1.5 cursor-pointer hover:-translate-y-0.5"
             >
-              <span>Request Assessment</span>
+              <span>Assessment</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
+
+            {/* Prominent MENU Bar Trigger */}
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all cursor-pointer"
+              aria-label="Open navigation menu"
+            >
+              {menuOpen ? <X className="w-4 h-4 text-[#F5A623]" /> : <Menu className="w-4 h-4 text-[#F5A623]" />}
+              <span>{menuOpen ? 'Close' : 'Menu'}</span>
+            </button>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden p-2 text-neutral-300 hover:text-white hover:bg-neutral-900 rounded-md"
-            aria-label="Toggle navigation menu"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
         </div>
+      </header>
 
-        {/* Mobile Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div className="xl:hidden bg-[#0D0D0D] border-b border-neutral-800 px-6 py-6 space-y-4 animate-in fade-in slide-in-from-top-4 duration-200">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pb-4 border-b border-neutral-800">
-              {navLinks.map((item) => (
+      {/* Modern Slide-out Corporate Menu Drawer Overlay */}
+      {menuOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm animate-fade-in">
+          <div className="w-full max-w-xl bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-300 border-l border-neutral-200">
+            {/* Drawer Header */}
+            <div className="p-6 border-b border-neutral-200 flex items-center justify-between bg-neutral-50">
+              <BrandLogo variant="full" size="sm" />
+              <button
+                onClick={() => setMenuOpen(false)}
+                className="p-2 rounded-lg bg-neutral-200 hover:bg-neutral-300 text-neutral-900 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider"
+              >
+                <X className="w-4 h-4" />
+                <span>Close</span>
+              </button>
+            </div>
+
+            {/* Menu Links */}
+            <div className="p-6 sm:p-8 space-y-1">
+              <div className="text-[10px] font-mono text-[#F5A623] uppercase font-bold tracking-widest mb-4">
+                Directory & Navigation
+              </div>
+
+              {menuItems.map((item) => (
                 <NavLink
-                  key={item.name}
+                  key={item.num}
                   to={item.path}
+                  onClick={() => setMenuOpen(false)}
                   className={({ isActive }) =>
-                    `px-3 py-2 text-xs font-bold tracking-wider uppercase rounded-md transition-colors ${
+                    `group flex items-baseline justify-between p-3 rounded-xl transition-all ${
                       isActive
-                        ? 'text-[#F5A623] bg-neutral-900 border border-neutral-800'
-                        : 'text-neutral-300 hover:text-white hover:bg-neutral-900/60'
+                        ? 'bg-neutral-100 text-neutral-950 font-bold border-l-4 border-[#F5A623]'
+                        : 'text-neutral-700 hover:bg-neutral-50 hover:text-black'
                     }`
                   }
                 >
-                  {item.name}
+                  <div className="flex items-baseline gap-3">
+                    <span className="text-xs font-mono font-bold text-[#F5A623]">
+                      {item.num}
+                    </span>
+                    <div>
+                      <div className="text-base sm:text-lg font-bold font-display">
+                        {item.name}
+                      </div>
+                      <div className="text-xs text-neutral-500 font-normal">
+                        {item.desc}
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#F5A623] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </NavLink>
               ))}
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <a
-                href={`tel:${BELLBRAY_CONFIG.contact.phone.replace(/\s+/g, '')}`}
-                className="w-full text-center px-4 py-2.5 text-xs font-bold text-white bg-neutral-900 border border-neutral-700 rounded-md uppercase tracking-wider flex items-center justify-center gap-2"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#F5A623]" />
-                <span>Call {BELLBRAY_CONFIG.contact.phoneDisplay}</span>
-              </a>
+            {/* Drawer Footer Information */}
+            <div className="p-6 sm:p-8 bg-neutral-900 text-white space-y-4">
+              <div className="text-xs font-mono uppercase text-[#F5A623] tracking-wider font-bold">
+                YOUR ASSET. OUR CARE.
+              </div>
+              <div className="space-y-1.5 text-xs text-neutral-300">
+                <div className="flex items-center gap-2">
+                  <MapPin className="w-3.5 h-3.5 text-[#F5A623]" />
+                  <span>{BELLBRAY_CONFIG.contact.address}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Mail className="w-3.5 h-3.5 text-[#F5A623]" />
+                  <a href={`mailto:${BELLBRAY_CONFIG.contact.email}`} className="hover:text-white">
+                    {BELLBRAY_CONFIG.contact.email}
+                  </a>
+                </div>
+                <div className="flex items-center gap-2 font-mono">
+                  <Phone className="w-3.5 h-3.5 text-[#F5A623]" />
+                  <a href={`tel:${BELLBRAY_CONFIG.contact.phone.replace(/\s+/g, '')}`} className="hover:text-white">
+                    {BELLBRAY_CONFIG.contact.phoneDisplay}
+                  </a>
+                </div>
+              </div>
 
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenAssessment();
-                }}
-                className="w-full px-4 py-2.5 text-xs font-extrabold text-black bg-[#F5A623] hover:bg-[#E09618] rounded-md uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Request Asset Assessment</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
+              <div className="pt-2">
+                <button
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenAssessment();
+                  }}
+                  className="w-full py-3 rounded-lg bg-[#F5A623] hover:bg-[#E09618] text-black font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                >
+                  Request an Asset Assessment
+                </button>
+              </div>
             </div>
           </div>
-        )}
-      </header>
+        </div>
+      )}
     </>
   );
 };

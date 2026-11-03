@@ -19,7 +19,7 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
     email: '',
     ownerLocation: 'NRI / Living Abroad',
     assetType: preselectedAssetType || 'Land & Plots',
-    assetLocation: 'Avinashi',
+    assetLocation: 'Tirupur',
     propertyStatus: 'Vacant / Unoccupied',
     careLevelPreference: 'Recommend the best level for me',
     notes: '',
@@ -211,7 +211,6 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
                     onChange={(e) => setFormData({ ...formData, assetLocation: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#F5A623] focus:outline-none"
                   >
-                    <option value="Avinashi">Avinashi</option>
                     <option value="Tirupur">Tirupur</option>
                     <option value="Coimbatore">Coimbatore</option>
                     <option value="Palladam">Palladam</option>
@@ -246,7 +245,7 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
                   rows={3}
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  placeholder="e.g. Unoccupied plot near Avinashi bypass. Need to verify boundary stones and clear wild bushes before monsoon..."
+                  placeholder="e.g. Unoccupied plot in Tirupur. Need to verify boundary stones and clear wild bushes before monsoon..."
                   className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#F5A623] focus:outline-none resize-none"
                 />
               </div>
@@ -271,3 +270,4 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
     </div>
   );
 };
+

@@ -36,7 +36,7 @@ export function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen bg-[#0A0A0A] text-slate-100 flex flex-col font-sans selection:bg-[#F5A623] selection:text-black">
+      <div className="min-h-screen bg-white text-neutral-900 flex flex-col font-sans selection:bg-[#F5A623] selection:text-black">
         {/* Navigation Bar */}
         <Navbar onOpenAssessment={() => handleOpenAssessment()} />
 

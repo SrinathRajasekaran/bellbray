@@ -63,21 +63,11 @@ export const BELLBRAY_CONFIG = {
     phone: '+91 9500458882',
     phoneDisplay: '+91 95004 58882',
     whatsapp: '919500458882',
-    email: 'contact@bellbray.com',
-    address: 'Avinashi, Tirupur District, Tamil Nadu — 641654, India',
-    operatingRegions: ['Avinashi', 'Tirupur', 'Coimbatore', 'Erode Corridor', 'Western Tamil Nadu'],
+    email: 'bellbraygroup@gmail.com',
+    address: 'Tirupur, Coimbatore, Tamil Nadu, India',
+    operatingRegions: ['Tirupur', 'Coimbatore', 'Western Tamil Nadu'],
     hours: 'Monday – Saturday: 9:00 AM – 7:00 PM IST',
   },
-  futureVerticals: [
-    { name: 'Bellbray Asset Care Management', status: 'Active — Core Business Focus', desc: 'Professional asset care, inspections, oversight & coordination.' },
-    { name: 'Bellbray Properties', status: 'Long-term Group Vision', desc: 'Premium property development & advisory.' },
-    { name: 'Bellbray Construction', status: 'Long-term Group Vision', desc: 'Quality residential and commercial engineering.' },
-    { name: 'Bellbray Capital', status: 'Long-term Group Vision', desc: 'Strategic asset financing and investments.' },
-    { name: 'Bellbray Technologies', status: 'Long-term Group Vision', desc: 'PropTech and digital asset oversight platforms.' },
-    { name: 'Bellbray Ventures', status: 'Long-term Group Vision', desc: 'Enterprise incubations and strategic regional partnerships.' },
-    { name: 'Bellbray Infrastructure', status: 'Long-term Group Vision', desc: 'Large-scale industrial and utility logistics infrastructure.' },
-    { name: 'Bellbray Hospitality', status: 'Long-term Group Vision', desc: 'Boutique accommodations and curated experiences.' },
-  ],
 };
 
 export const ASSET_CATEGORIES: AssetCategory[] = [
@@ -317,7 +307,7 @@ export const SERVICE_CATEGORIES: ServiceItem[] = [
     title: 'Portfolio Management',
     shortDesc: 'Centralized oversight, unified records, and consolidated reporting for multiple assets.',
     longDesc:
-      'For investors and families with multiple holdings across Tirupur, Coimbatore, and Avinashi, Bellbray centralizes property logs, inspection calendars, and maintenance records under one unified governance model.',
+      'For investors and families with multiple holdings across Tirupur, Coimbatore, and Western Tamil Nadu, Bellbray centralizes property logs, inspection calendars, and maintenance records under one unified governance model.',
     deliverables: [
       'Single consolidated monthly or quarterly executive summary',
       'Centralized asset register including tax dates, utilities, and vendor histories',
@@ -478,7 +468,7 @@ export const TARGET_OWNERS: OwnerSegment[] = [
       'Local municipal notices or electricity disruptions go unnoticed',
     ],
     bellbraySolution:
-      'A single point of contact in Avinashi/Tirupur who visits your asset on schedule, oversees contractors, and keeps you fully informed.',
+      'A single point of contact in Tirupur/Coimbatore who visits your asset on schedule, oversees contractors, and keeps you fully informed.',
     iconName: 'Compass',
   },
   {
@@ -582,3 +572,4 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     ],
   },
 ];
+

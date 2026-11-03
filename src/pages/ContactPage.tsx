@@ -6,6 +6,7 @@ import {
   Clock,
   Send,
   CheckCircle2,
+  Mail,
 } from 'lucide-react';
 import { BELLBRAY_CONFIG } from '../data/bellbrayData';
 
@@ -14,7 +15,7 @@ export const ContactPage: React.FC = () => {
     name: '',
     phone: '',
     email: '',
-    location: 'Avinashi',
+    location: 'Tirupur',
     assetType: 'Land & Plots',
     message: '',
   });
@@ -40,7 +41,7 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-24 pb-20 space-y-20">
+    <div className="pt-16 pb-20 space-y-20 bg-white text-neutral-900">
       {/* Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="max-w-3xl space-y-4">
@@ -48,11 +49,11 @@ export const ContactPage: React.FC = () => {
             <span className="w-2 h-2 rounded-full bg-[#F5A623]" />
             Operating Headquarters & Communication
           </div>
-          <h1 className="text-4xl sm:text-6xl font-black font-display tracking-tight text-white">
+          <h1 className="text-4xl sm:text-6xl font-black font-display tracking-tight text-neutral-950">
             Contact <span className="text-[#F5A623]">BELLBRAY</span>
           </h1>
-          <p className="text-lg text-neutral-300 leading-relaxed font-normal">
-            Connect directly with our asset management team in Avinashi. We provide objective guidance on property oversight, scheduled inspections, and maintenance coordination.
+          <p className="text-lg text-neutral-600 leading-relaxed font-normal">
+            Connect directly with our asset management team in Tirupur & Coimbatore. We provide objective guidance on property oversight, scheduled inspections, and maintenance coordination.
           </p>
         </div>
       </section>
@@ -63,26 +64,26 @@ export const ContactPage: React.FC = () => {
           {/* Left: Contact Info */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
-              <h2 className="text-2xl font-bold text-white font-display">
+              <h2 className="text-2xl font-bold text-neutral-950 font-display">
                 Regional Operating Hub
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-                Our care coordinators operate throughout the industrial, agricultural, and residential zones of Western Tamil Nadu.
+              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                Our care coordinators operate throughout the industrial, agricultural, and residential zones of Tirupur, Coimbatore, and Western Tamil Nadu.
               </p>
             </div>
 
             <div className="space-y-4">
               {/* Phone Card */}
-              <div className="p-5 rounded-2xl bg-[#141414] border border-neutral-800 space-y-2">
+              <div className="p-5 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#F5A623]/10 border border-[#F5A623]/20 flex items-center justify-center text-[#F5A623]">
+                  <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-[#E09618]">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-[11px] font-mono text-neutral-400 uppercase">Direct Telephone</div>
+                    <div className="text-[11px] font-mono text-neutral-500 uppercase">Direct Telephone</div>
                     <a
                       href={`tel:${BELLBRAY_CONFIG.contact.phone.replace(/\s+/g, '')}`}
-                      className="text-base font-bold text-white hover:text-[#F5A623] transition-colors font-mono"
+                      className="text-base font-bold text-neutral-950 hover:text-[#F5A623] transition-colors font-mono"
                     >
                       {BELLBRAY_CONFIG.contact.phoneDisplay}
                     </a>
@@ -93,19 +94,40 @@ export const ContactPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* WhatsApp Card */}
-              <div className="p-5 rounded-2xl bg-[#141414] border border-neutral-800 space-y-2">
+              {/* Email Card */}
+              <div className="p-5 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#25D366]/10 border border-[#25D366]/20 flex items-center justify-center text-[#25D366]">
+                  <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-[#E09618]">
+                    <Mail className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-mono text-neutral-500 uppercase">Official Email</div>
+                    <a
+                      href={`mailto:${BELLBRAY_CONFIG.contact.email}`}
+                      className="text-base font-bold text-neutral-950 hover:text-[#F5A623] transition-colors font-mono text-sm"
+                    >
+                      {BELLBRAY_CONFIG.contact.email}
+                    </a>
+                  </div>
+                </div>
+                <div className="text-[11px] text-neutral-500 pl-13">
+                  Direct inbox for reports, document reviews, and owner requests.
+                </div>
+              </div>
+
+              {/* WhatsApp Card */}
+              <div className="p-5 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-[#25D366]">
                     <MessageSquare className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-[11px] font-mono text-neutral-400 uppercase">WhatsApp Coordination</div>
+                    <div className="text-[11px] font-mono text-neutral-500 uppercase">WhatsApp Coordination</div>
                     <a
                       href={`https://wa.me/${BELLBRAY_CONFIG.contact.whatsapp}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-base font-bold text-[#25D366] hover:underline"
+                      className="text-base font-bold text-emerald-700 hover:underline"
                     >
                       Chat with Care Coordinator
                     </a>
@@ -117,32 +139,32 @@ export const ContactPage: React.FC = () => {
               </div>
 
               {/* Address Card */}
-              <div className="p-5 rounded-2xl bg-[#141414] border border-neutral-800 space-y-2">
+              <div className="p-5 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#F5A623]">
+                  <div className="w-10 h-10 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-[#E09618]">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-[11px] font-mono text-neutral-400 uppercase">Headquarters</div>
-                    <div className="text-sm font-bold text-white">
+                    <div className="text-[11px] font-mono text-neutral-500 uppercase">Headquarters</div>
+                    <div className="text-sm font-bold text-neutral-950">
                       {BELLBRAY_CONFIG.contact.address}
                     </div>
                   </div>
                 </div>
                 <div className="text-[11px] text-neutral-500 pl-13">
-                  Avinashi, Tirupur District, Tamil Nadu — 641654
+                  Tirupur & Coimbatore, Tamil Nadu, India
                 </div>
               </div>
 
               {/* Hours Card */}
-              <div className="p-5 rounded-2xl bg-[#141414] border border-neutral-800 space-y-2">
+              <div className="p-5 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400">
+                  <div className="w-10 h-10 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-600">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-[11px] font-mono text-neutral-400 uppercase">Operational Hours</div>
-                    <div className="text-sm font-bold text-white">
+                    <div className="text-[11px] font-mono text-neutral-500 uppercase">Operational Hours</div>
+                    <div className="text-sm font-bold text-neutral-950">
                       {BELLBRAY_CONFIG.contact.hours}
                     </div>
                   </div>
@@ -153,26 +175,26 @@ export const ContactPage: React.FC = () => {
 
           {/* Right: Message / Assessment Form */}
           <div className="lg:col-span-7">
-            <div className="bg-[#141414] border border-neutral-800 rounded-3xl p-6 sm:p-10 text-white">
-              <div className="border-b border-neutral-800 pb-4 mb-6">
-                <span className="text-xs font-mono text-[#F5A623] uppercase font-bold">
+            <div className="bg-white border border-neutral-200 rounded-3xl p-6 sm:p-10 text-neutral-900 shadow-sm">
+              <div className="border-b border-neutral-100 pb-4 mb-6">
+                <span className="text-xs font-mono text-[#E09618] uppercase font-bold">
                   Send Formal Inquiry
                 </span>
-                <h3 className="text-2xl font-bold font-display mt-1">
+                <h3 className="text-2xl font-bold font-display mt-1 text-neutral-950">
                   Connect with Bellbray
                 </h3>
-                <p className="text-xs text-neutral-400 mt-1">
+                <p className="text-xs text-neutral-500 mt-1">
                   Submit details about your asset. Our team will review and reply with structured options.
                 </p>
               </div>
 
               {isSubmitted ? (
                 <div className="py-12 text-center space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-[#F5A623]/20 border border-[#F5A623] text-[#F5A623] mx-auto flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-600 mx-auto flex items-center justify-center">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h4 className="text-xl font-bold font-display">Inquiry Registered</h4>
-                  <p className="text-xs text-neutral-300 max-w-sm mx-auto leading-relaxed">
+                  <h4 className="text-xl font-bold font-display text-neutral-950">Inquiry Registered</h4>
+                  <p className="text-xs text-neutral-600 max-w-sm mx-auto leading-relaxed">
                     Opening WhatsApp to connect directly with your care coordinator. Thank you for reaching out to Bellbray.
                   </p>
                 </div>
@@ -180,7 +202,7 @@ export const ContactPage: React.FC = () => {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-neutral-300 mb-1.5 uppercase tracking-wider">
+                      <label className="block text-xs font-semibold text-neutral-700 mb-1.5 uppercase tracking-wider">
                         Your Name *
                       </label>
                       <input
@@ -189,12 +211,12 @@ export const ContactPage: React.FC = () => {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="John Doe"
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#F5A623] focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-neutral-300 mb-1.5 uppercase tracking-wider">
+                      <label className="block text-xs font-semibold text-neutral-700 mb-1.5 uppercase tracking-wider">
                         Phone Number *
                       </label>
                       <input
@@ -203,14 +225,14 @@ export const ContactPage: React.FC = () => {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+91 95004 58882"
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#F5A623] focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-neutral-300 mb-1.5 uppercase tracking-wider">
+                      <label className="block text-xs font-semibold text-neutral-700 mb-1.5 uppercase tracking-wider">
                         Email Address *
                       </label>
                       <input
@@ -219,20 +241,19 @@ export const ContactPage: React.FC = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="owner@example.com"
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#F5A623] focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-neutral-300 mb-1.5 uppercase tracking-wider">
+                      <label className="block text-xs font-semibold text-neutral-700 mb-1.5 uppercase tracking-wider">
                         Asset Region
                       </label>
                       <select
                         value={formData.location}
                         onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#F5A623] focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none"
                       >
-                        <option value="Avinashi">Avinashi</option>
                         <option value="Tirupur">Tirupur</option>
                         <option value="Coimbatore">Coimbatore</option>
                         <option value="Palladam">Palladam</option>
@@ -243,13 +264,13 @@ export const ContactPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-neutral-300 mb-1.5 uppercase tracking-wider">
+                    <label className="block text-xs font-semibold text-neutral-700 mb-1.5 uppercase tracking-wider">
                       Asset Type
                     </label>
                     <select
                       value={formData.assetType}
                       onChange={(e) => setFormData({ ...formData, assetType: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#F5A623] focus:outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none"
                     >
                       <option value="Land & Plots">Land & Plots</option>
                       <option value="Residential Villa/House">Residential Villa/House</option>
@@ -260,7 +281,7 @@ export const ContactPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-neutral-300 mb-1.5 uppercase tracking-wider">
+                    <label className="block text-xs font-semibold text-neutral-700 mb-1.5 uppercase tracking-wider">
                       Message / Property Specifics
                     </label>
                     <textarea
@@ -269,13 +290,13 @@ export const ContactPage: React.FC = () => {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Please describe your property, current status (vacant/tenanted), and any immediate requirements..."
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#F5A623] focus:outline-none resize-none"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-[#F5A623] hover:bg-[#E09618] text-black font-extrabold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-[#F5A623] hover:bg-[#E09618] text-black font-extrabold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
                   >
                     <span>Transmit Inquiry</span>
                     <Send className="w-3.5 h-3.5" />
