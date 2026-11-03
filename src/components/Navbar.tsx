@@ -49,6 +49,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment, onOpenLaunch }
     { num: '08', name: 'Referral Partner Program', path: '/referral', desc: 'Refer asset owners & receive rewards' },
     { num: '09', name: 'Insights & Guides', path: '/insights', desc: 'Practical checklists & property preservation' },
     { num: '10', name: 'Contact & Hub', path: '/contact', desc: 'Tirupur operational headquarters' },
+    { num: '11', name: 'Corporate Brochure (A4)', path: '/brochure', desc: 'Official 4-page print-ready executive profile' },
   ];
 
   return (

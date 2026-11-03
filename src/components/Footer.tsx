@@ -97,6 +97,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLaunch }) => {
             <li><Link to="/referral" className="hover:text-[#F5A623] transition-colors font-semibold text-[#F5A623]">Referral Partner Program ★</Link></li>
             <li><Link to="/insights" className="hover:text-[#F5A623] transition-colors">Insights & Guides</Link></li>
             <li><Link to="/contact" className="hover:text-[#F5A623] transition-colors">Contact</Link></li>
+            <li><Link to="/brochure" className="hover:text-[#F5A623] transition-colors font-mono text-[#F5A623]">Corporate Brochure (A4 PDF) 📄</Link></li>
           </ul>
         </div>
 

@@ -15,6 +15,7 @@ import { PortfolioCarePage } from './pages/PortfolioCarePage';
 import { ReferralPage } from './pages/ReferralPage';
 import { InsightsPage } from './pages/InsightsPage';
 import { ContactPage } from './pages/ContactPage';
+import { BrochurePage } from './pages/BrochurePage';
 
 // Helper to scroll to top whenever the route changes
 function ScrollToTop() {
@@ -66,6 +67,11 @@ function AppContent() {
     setSelectedAssetType(assetType || '');
     setIsAssessmentOpen(true);
   };
+
+  // Dedicated Standalone A4 Print View: Does not disturb the core website
+  if (location.pathname === '/brochure') {
+    return <BrochurePage />;
+  }
 
   return (
     <div className="min-h-screen bg-white text-neutral-900 flex flex-col font-sans selection:bg-[#F5A623] selection:text-black pb-16 md:pb-0">
