@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { AssessmentModal } from './components/AssessmentModal';
+import { MobileQuickBar } from './components/MobileQuickBar';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { AssetsPage } from './pages/AssetsPage';
@@ -10,6 +11,7 @@ import { HowWeCarePage } from './pages/HowWeCarePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { ForOwnersPage } from './pages/ForOwnersPage';
 import { PortfolioCarePage } from './pages/PortfolioCarePage';
+import { ReferralPage } from './pages/ReferralPage';
 import { InsightsPage } from './pages/InsightsPage';
 import { ContactPage } from './pages/ContactPage';
 
@@ -36,8 +38,8 @@ export function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen bg-white text-neutral-900 flex flex-col font-sans selection:bg-[#F5A623] selection:text-black">
-        {/* Navigation Bar */}
+      <div className="min-h-screen bg-white text-neutral-900 flex flex-col font-sans selection:bg-[#F5A623] selection:text-black pb-16 md:pb-0">
+        {/* Navigation Menu Bar */}
         <Navbar onOpenAssessment={() => handleOpenAssessment()} />
 
         {/* Page Routes */}
@@ -50,6 +52,7 @@ export function App() {
             <Route path="/services" element={<ServicesPage onOpenAssessment={handleOpenAssessment} />} />
             <Route path="/for-owners" element={<ForOwnersPage onOpenAssessment={() => handleOpenAssessment()} />} />
             <Route path="/portfolio-care" element={<PortfolioCarePage onOpenAssessment={handleOpenAssessment} />} />
+            <Route path="/referral" element={<ReferralPage />} />
             <Route path="/insights" element={<InsightsPage onOpenAssessment={() => handleOpenAssessment()} />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<HomePage onOpenAssessment={handleOpenAssessment} />} />
@@ -58,6 +61,9 @@ export function App() {
 
         {/* Global Footer */}
         <Footer />
+
+        {/* Dedicated Mobile Quick Action Bar (iPhone & Mobile Optimized) */}
+        <MobileQuickBar onOpenAssessment={() => handleOpenAssessment()} />
 
         {/* Asset Assessment Modal */}
         <AssessmentModal

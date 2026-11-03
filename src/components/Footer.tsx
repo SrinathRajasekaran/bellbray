@@ -90,6 +90,7 @@ export const Footer: React.FC = () => {
             <li><Link to="/services" className="hover:text-[#F5A623] transition-colors">Services Architecture</Link></li>
             <li><Link to="/for-owners" className="hover:text-[#F5A623] transition-colors">For Property Owners</Link></li>
             <li><Link to="/portfolio-care" className="hover:text-[#F5A623] transition-colors">Levels of Care</Link></li>
+            <li><Link to="/referral" className="hover:text-[#F5A623] transition-colors font-semibold text-[#F5A623]">Referral Partner Program ★</Link></li>
             <li><Link to="/insights" className="hover:text-[#F5A623] transition-colors">Insights & Guides</Link></li>
             <li><Link to="/contact" className="hover:text-[#F5A623] transition-colors">Contact</Link></li>
           </ul>
@@ -116,28 +117,28 @@ export const Footer: React.FC = () => {
             Operational Coverage
           </div>
           <p className="text-xs text-neutral-400 leading-relaxed">
-            Direct on-site inspection teams and supervised contractor networks anchored in:
+            Headquartered in Tirupur & Coimbatore, serving asset owners across:
           </p>
           <div className="space-y-1.5 font-mono text-[11px] text-neutral-300">
             <div className="flex items-center gap-1.5 text-white">
               <span className="w-1.5 h-1.5 rounded-full bg-[#F5A623]" />
-              Tirupur District & City
+              Tirupur & Coimbatore (HQ Hub)
             </div>
             <div className="flex items-center gap-1.5 text-white">
               <span className="w-1.5 h-1.5 rounded-full bg-[#F5A623]" />
-              Coimbatore Economic Corridor
+              All Over Tamil Nadu
+            </div>
+            <div className="flex items-center gap-1.5 text-neutral-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F5A623]" />
+              Pan-India Asset Operations
             </div>
             <div className="flex items-center gap-1.5 text-neutral-400">
               <span className="w-1.5 h-1.5 rounded-full bg-neutral-600" />
-              Palladam & Surrounding Zones
-            </div>
-            <div className="flex items-center gap-1.5 text-neutral-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-neutral-600" />
-              Perundurai & Erode Corridor
+              Bengaluru, Mumbai, Delhi, Hyderabad
             </div>
           </div>
           <div className="pt-2 text-[11px] text-neutral-400">
-            Email: <a href="mailto:bellbraygroup@gmail.com" className="text-[#F5A623] hover:underline">bellbraygroup@gmail.com</a>
+            Email: <a href="mailto:bellbraygroup@gmail.com" className="text-[#F5A623] hover:underline font-mono">bellbraygroup@gmail.com</a>
           </div>
         </div>
       </div>
@@ -148,7 +149,7 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#F5A623]" />
             <span>
-              © {new Date().getFullYear()} BELLBRAY Asset Care Management. All rights reserved. Operating in Tirupur, Coimbatore & Western Tamil Nadu.
+              © {new Date().getFullYear()} BELLBRAY Asset Care Management. All rights reserved. Operating across Tamil Nadu & All Over India.
             </span>
           </div>
 

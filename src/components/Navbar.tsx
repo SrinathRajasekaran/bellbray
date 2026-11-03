@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Phone, MessageSquare, Menu, X, ArrowUpRight, Mail, MapPin } from 'lucide-react';
+import { Phone, MessageSquare, Menu, X, ArrowUpRight, Mail, MapPin, Sparkles } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { BELLBRAY_CONFIG } from '../data/bellbrayData';
 
@@ -21,10 +21,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close menu on route change
+  // Close menu on route change & prevent body scroll when menu open
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [menuOpen]);
 
   const menuItems = [
     { num: '01', name: 'Home', path: '/', desc: 'Overview, process & asset status' },
@@ -34,27 +45,28 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
     { num: '05', name: 'Services', path: '/services', desc: 'The 6 specialized asset management capabilities' },
     { num: '06', name: 'For Owners', path: '/for-owners', desc: 'NRI, overseas, and out-of-station solutions' },
     { num: '07', name: 'Levels of Care', path: '/portfolio-care', desc: 'Asset Watch, Care, Stewardship tiers' },
-    { num: '08', name: 'Insights & Guides', path: '/insights', desc: 'Practical checklists & property preservation' },
-    { num: '09', name: 'Contact & Hub', path: '/contact', desc: 'Tirupur & Coimbatore operational center' },
+    { num: '08', name: 'Referral Partner Program', path: '/referral', desc: 'Refer asset owners & receive rewards' },
+    { num: '09', name: 'Insights & Guides', path: '/insights', desc: 'Practical checklists & property preservation' },
+    { num: '10', name: 'Contact & Hub', path: '/contact', desc: 'Tirupur & Coimbatore operational center' },
   ];
 
   return (
     <>
       {/* Top Utility Strip */}
-      <div className="bg-neutral-900 text-[11px] text-neutral-300 py-1.5 px-4 sm:px-6 border-b border-neutral-800">
+      <div className="bg-neutral-900 text-[11px] text-neutral-300 py-1.5 px-3 sm:px-6 border-b border-neutral-800">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-[#F5A623] animate-pulse"></span>
-            <span className="font-mono text-neutral-400 uppercase">OPERATIONAL REGION:</span>
-            <span className="font-semibold text-white">
-              Tirupur · Coimbatore, Tamil Nadu
+            <span className="font-mono text-neutral-400 uppercase text-[10px] sm:text-[11px]">HQ: TIRUPUR & COIMBATORE |</span>
+            <span className="font-semibold text-white text-[10px] sm:text-[11px]">
+              Serving All Over Tamil Nadu & All Over India
             </span>
           </div>
 
-          <div className="flex items-center gap-6 ml-auto">
+          <div className="flex items-center gap-4 sm:gap-6 ml-auto">
             <a
               href={`mailto:${BELLBRAY_CONFIG.contact.email}`}
-              className="hidden sm:inline-flex items-center gap-1.5 text-neutral-300 hover:text-[#F5A623] transition-colors"
+              className="hidden md:inline-flex items-center gap-1.5 text-neutral-300 hover:text-[#F5A623] transition-colors"
             >
               <Mail className="w-3 h-3 text-[#F5A623]" />
               <span>{BELLBRAY_CONFIG.contact.email}</span>
@@ -70,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
               href={`https://wa.me/${BELLBRAY_CONFIG.contact.whatsapp}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-[#25D366] hover:text-white transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 text-[#25D366] hover:text-white transition-colors"
             >
               <MessageSquare className="w-3 h-3" />
               <span>WhatsApp</span>
@@ -83,12 +95,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
       <header
         className={`sticky top-0 z-40 transition-all duration-300 bg-white ${
           isScrolled
-            ? 'shadow-md border-b border-neutral-200/80 py-3'
-            : 'border-b border-neutral-200 py-4'
+            ? 'shadow-md border-b border-neutral-200/80 py-2.5 sm:py-3'
+            : 'border-b border-neutral-200 py-3 sm:py-4'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
-          {/* Authentic Logo */}
+          {/* Authentic Logo - Rendered in High Resolution without zoom-out padding */}
           <BrandLogo variant="full" size="md" />
 
           {/* Quick Jump Links on Large Desktop */}
@@ -97,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
               to="/assets"
               className={({ isActive }) =>
                 `px-3 py-1.5 rounded-md transition-colors hover:text-black hover:bg-neutral-100 ${
-                  isActive ? 'text-[#F5A623] font-bold' : ''
+                  isActive ? 'text-[#E09618] font-bold' : ''
                 }`
               }
             >
@@ -107,7 +119,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
               to="/how-we-care"
               className={({ isActive }) =>
                 `px-3 py-1.5 rounded-md transition-colors hover:text-black hover:bg-neutral-100 ${
-                  isActive ? 'text-[#F5A623] font-bold' : ''
+                  isActive ? 'text-[#E09618] font-bold' : ''
                 }`
               }
             >
@@ -117,7 +129,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
               to="/services"
               className={({ isActive }) =>
                 `px-3 py-1.5 rounded-md transition-colors hover:text-black hover:bg-neutral-100 ${
-                  isActive ? 'text-[#F5A623] font-bold' : ''
+                  isActive ? 'text-[#E09618] font-bold' : ''
                 }`
               }
             >
@@ -127,19 +139,30 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
               to="/for-owners"
               className={({ isActive }) =>
                 `px-3 py-1.5 rounded-md transition-colors hover:text-black hover:bg-neutral-100 ${
-                  isActive ? 'text-[#F5A623] font-bold' : ''
+                  isActive ? 'text-[#E09618] font-bold' : ''
                 }`
               }
             >
               For Owners
             </NavLink>
+            <NavLink
+              to="/referral"
+              className={({ isActive }) =>
+                `px-3 py-1.5 rounded-md transition-colors hover:text-black hover:bg-neutral-100 flex items-center gap-1 ${
+                  isActive ? 'text-[#E09618] font-bold' : 'text-neutral-700'
+                }`
+              }
+            >
+              <Sparkles className="w-3 h-3 text-[#E09618]" />
+              <span>Referral</span>
+            </NavLink>
           </div>
 
           {/* Action CTAs + Menu Bar Button */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <a
               href={`tel:${BELLBRAY_CONFIG.contact.phone.replace(/\s+/g, '')}`}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-neutral-900 bg-neutral-100 hover:bg-neutral-200 rounded-lg transition-colors uppercase tracking-wider"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-neutral-900 bg-neutral-100 hover:bg-neutral-200 rounded-xl transition-colors uppercase tracking-wider font-mono"
             >
               <Phone className="w-3.5 h-3.5 text-[#F5A623]" />
               <span>Talk to Us</span>
@@ -147,7 +170,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
 
             <button
               onClick={onOpenAssessment}
-              className="px-4 py-2 text-xs font-extrabold text-black bg-[#F5A623] hover:bg-[#E09618] rounded-lg shadow-sm transition-all uppercase tracking-wider flex items-center gap-1.5 cursor-pointer hover:-translate-y-0.5"
+              className="hidden sm:flex px-4 py-2 text-xs font-extrabold text-black bg-[#F5A623] hover:bg-[#E09618] rounded-xl shadow-sm transition-all uppercase tracking-wider items-center gap-1.5 cursor-pointer hover:-translate-y-0.5"
             >
               <span>Assessment</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -156,8 +179,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
             {/* Prominent MENU Bar Trigger */}
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all cursor-pointer"
-              aria-label="Open navigation menu"
+              className="flex items-center gap-2 px-3.5 py-2 sm:py-2.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all cursor-pointer"
+              aria-label="Toggle navigation menu"
             >
               {menuOpen ? <X className="w-4 h-4 text-[#F5A623]" /> : <Menu className="w-4 h-4 text-[#F5A623]" />}
               <span>{menuOpen ? 'Close' : 'Menu'}</span>
@@ -171,11 +194,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
         <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm animate-fade-in">
           <div className="w-full max-w-xl bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-300 border-l border-neutral-200">
             {/* Drawer Header */}
-            <div className="p-6 border-b border-neutral-200 flex items-center justify-between bg-neutral-50">
+            <div className="p-5 sm:p-6 border-b border-neutral-200 flex items-center justify-between bg-neutral-50">
               <BrandLogo variant="full" size="sm" />
               <button
                 onClick={() => setMenuOpen(false)}
-                className="p-2 rounded-lg bg-neutral-200 hover:bg-neutral-300 text-neutral-900 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider"
+                className="p-2 rounded-xl bg-neutral-200 hover:bg-neutral-300 text-neutral-900 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider"
               >
                 <X className="w-4 h-4" />
                 <span>Close</span>
@@ -183,8 +206,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
             </div>
 
             {/* Menu Links */}
-            <div className="p-6 sm:p-8 space-y-1">
-              <div className="text-[10px] font-mono text-[#F5A623] uppercase font-bold tracking-widest mb-4">
+            <div className="p-5 sm:p-8 space-y-1">
+              <div className="text-[10px] font-mono text-[#E09618] uppercase font-bold tracking-widest mb-3">
                 Directory & Navigation
               </div>
 
@@ -194,7 +217,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
                   to={item.path}
                   onClick={() => setMenuOpen(false)}
                   className={({ isActive }) =>
-                    `group flex items-baseline justify-between p-3 rounded-xl transition-all ${
+                    `group flex items-baseline justify-between p-2.5 sm:p-3 rounded-2xl transition-all ${
                       isActive
                         ? 'bg-neutral-100 text-neutral-950 font-bold border-l-4 border-[#F5A623]'
                         : 'text-neutral-700 hover:bg-neutral-50 hover:text-black'
@@ -202,7 +225,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
                   }
                 >
                   <div className="flex items-baseline gap-3">
-                    <span className="text-xs font-mono font-bold text-[#F5A623]">
+                    <span className="text-xs font-mono font-bold text-[#E09618]">
                       {item.num}
                     </span>
                     <div>
@@ -220,7 +243,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
             </div>
 
             {/* Drawer Footer Information */}
-            <div className="p-6 sm:p-8 bg-neutral-900 text-white space-y-4">
+            <div className="p-5 sm:p-8 bg-neutral-950 text-white space-y-4">
               <div className="text-xs font-mono uppercase text-[#F5A623] tracking-wider font-bold">
                 YOUR ASSET. OUR CARE.
               </div>
@@ -249,7 +272,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
                     setMenuOpen(false);
                     onOpenAssessment();
                   }}
-                  className="w-full py-3 rounded-lg bg-[#F5A623] hover:bg-[#E09618] text-black font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                  className="w-full py-3.5 rounded-xl bg-[#F5A623] hover:bg-[#E09618] text-black font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer shadow-sm"
                 >
                   Request an Asset Assessment
                 </button>

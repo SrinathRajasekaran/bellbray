@@ -19,7 +19,8 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
     email: '',
     ownerLocation: 'NRI / Living Abroad',
     assetType: preselectedAssetType || 'Land & Plots',
-    assetLocation: 'Tirupur',
+    assetState: 'Tamil Nadu (Tirupur / Coimbatore)',
+    exactLocation: '',
     propertyStatus: 'Vacant / Unoccupied',
     careLevelPreference: 'Recommend the best level for me',
     notes: '',
@@ -39,60 +40,60 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
       `Email: ${formData.email}\n` +
       `Owner Current Location: ${formData.ownerLocation}\n` +
       `Asset Type: ${formData.assetType}\n` +
-      `Asset Region: ${formData.assetLocation}\n` +
+      `State/Zone: ${formData.assetState}\n` +
+      `Exact City/Locality: ${formData.exactLocation || 'Not specified'}\n` +
       `Property Status: ${formData.propertyStatus}\n` +
       `Preferred Care: ${formData.careLevelPreference}\n` +
       `Specific Notes: ${formData.notes || 'None provided'}`;
 
     const whatsappUrl = `https://wa.me/${BELLBRAY_CONFIG.contact.whatsapp}?text=${encodeURIComponent(messageText)}`;
     
-    // Allow user to also trigger WhatsApp immediately
     setTimeout(() => {
       window.open(whatsappUrl, '_blank');
-    }, 1500);
+    }, 1200);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-[#141414] border border-neutral-800 rounded-2xl shadow-2xl p-6 sm:p-8 my-8 text-white">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-fade-in overflow-y-auto">
+      <div className="relative w-full max-w-2xl bg-white border border-neutral-200 rounded-3xl shadow-2xl p-5 sm:p-8 my-6 text-neutral-900">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
+          className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full text-neutral-400 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
         </button>
 
         {isSubmitted ? (
-          <div className="py-10 text-center space-y-4">
-            <div className="w-16 h-16 rounded-full bg-[#F5A623]/20 border border-[#F5A623] text-[#F5A623] mx-auto flex items-center justify-center">
+          <div className="py-8 sm:py-10 text-center space-y-4">
+            <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-600 mx-auto flex items-center justify-center">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="text-2xl font-bold font-display">Assessment Request Logged</h3>
-            <p className="text-neutral-300 text-sm max-w-md mx-auto leading-relaxed">
-              Thank you, <strong className="text-white">{formData.ownerName}</strong>. Your property assessment details for <strong className="text-white">{formData.assetLocation}</strong> have been recorded.
+            <h3 className="text-2xl font-bold font-display text-neutral-950">Assessment Request Received</h3>
+            <p className="text-neutral-600 text-sm max-w-md mx-auto leading-relaxed">
+              Thank you, <strong className="text-neutral-950">{formData.ownerName}</strong>. Your property assessment details for <strong className="text-neutral-950">{formData.exactLocation || formData.assetState}</strong> have been logged.
             </p>
-            <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-800 text-xs text-neutral-400 text-left space-y-2 max-w-md mx-auto">
-              <div className="font-semibold text-white flex items-center gap-1.5">
+            <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 text-xs text-neutral-600 text-left space-y-2 max-w-md mx-auto">
+              <div className="font-semibold text-neutral-950 flex items-center gap-1.5">
                 <Shield className="w-4 h-4 text-[#F5A623]" /> Next Operational Steps:
               </div>
-              <div>1. Our local care coordinator will review the satellite coordinates and property specifics.</div>
-              <div>2. We will contact you via WhatsApp or phone ({formData.phone || '+91 95004 58882'}) within 24 hours.</div>
-              <div>3. A baseline on-site audit will be scheduled according to your convenience.</div>
+              <div>1. Our coordinator will review the location details across our Tamil Nadu & Pan-India network.</div>
+              <div>2. We will contact you via WhatsApp / Phone ({formData.phone}) within 24 hours.</div>
+              <div>3. A baseline on-site audit protocol will be scheduled.</div>
             </div>
             <div className="pt-4 flex flex-wrap justify-center gap-3">
               <a
                 href={`https://wa.me/${BELLBRAY_CONFIG.contact.whatsapp}`}
                 target="_blank"
                 rel="noreferrer"
-                className="px-5 py-2.5 rounded-lg bg-[#F5A623] hover:bg-[#E09618] text-black font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2"
+                className="px-5 py-2.5 rounded-xl bg-[#F5A623] hover:bg-[#E09618] text-black font-extrabold text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-sm"
               >
-                Open Direct WhatsApp Chat <ArrowRight className="w-4 h-4" />
+                Open WhatsApp Chat <ArrowRight className="w-4 h-4" />
               </a>
               <button
                 onClick={onClose}
-                className="px-5 py-2.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white font-medium text-xs tracking-wider"
+                className="px-5 py-2.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-bold text-xs tracking-wider cursor-pointer"
               >
                 Close Window
               </button>
@@ -101,16 +102,16 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
         ) : (
           <div>
             {/* Header */}
-            <div className="mb-6 border-b border-neutral-800 pb-4">
-              <div className="inline-flex items-center gap-2 text-[#F5A623] text-xs font-mono font-semibold uppercase tracking-wider mb-1">
+            <div className="mb-5 border-b border-neutral-100 pb-4">
+              <div className="inline-flex items-center gap-2 text-[#E09618] text-xs font-mono font-bold uppercase tracking-wider mb-1">
                 <span className="w-2 h-2 rounded-full bg-[#F5A623]" />
-                Institutional Property Audit
+                All Over Tamil Nadu & Pan-India Coverage
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight text-white">
+              <h2 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight text-neutral-950">
                 Request an Asset Assessment
               </h2>
-              <p className="text-neutral-400 text-xs sm:text-sm mt-1">
-                Provide preliminary details regarding your asset. We will prepare an objective evaluation protocol without sales pressure.
+              <p className="text-neutral-600 text-xs sm:text-sm mt-1">
+                Share details regarding your property. We provide structured, uncompromised care for assets anywhere in India.
               </p>
             </div>
 
@@ -118,7 +119,7 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-300 mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-neutral-700 mb-1.5 uppercase tracking-wider">
                     Owner / Representative Name *
                   </label>
                   <input
@@ -126,13 +127,13 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
                     required
                     value={formData.ownerName}
                     onChange={(e) => setFormData({ ...formData, ownerName: e.target.value })}
-                    placeholder="e.g. Anand Sundaram"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#F5A623] focus:outline-none"
+                    placeholder="e.g. Ramesh Kumar"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-300 mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-neutral-700 mb-1.5 uppercase tracking-wider">
                     Phone / WhatsApp Number *
                   </label>
                   <input
@@ -141,14 +142,14 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="+91 98765 43210 or +1 408..."
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#F5A623] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-300 mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-neutral-700 mb-1.5 uppercase tracking-wider">
                     Email Address *
                   </label>
                   <input
@@ -157,40 +158,41 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="owner@example.com"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#F5A623] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-300 mb-1.5 uppercase tracking-wider">
-                    Your Current Location
+                  <label className="block text-xs font-semibold text-neutral-700 mb-1.5 uppercase tracking-wider">
+                    Where Do You Currently Live?
                   </label>
                   <select
                     value={formData.ownerLocation}
                     onChange={(e) => setFormData({ ...formData, ownerLocation: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#F5A623] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none"
                   >
                     <option value="NRI / USA & Americas">NRI / USA & Americas</option>
                     <option value="NRI / UAE & Middle East">NRI / UAE & Middle East</option>
                     <option value="NRI / Singapore & SE Asia">NRI / Singapore & SE Asia</option>
                     <option value="NRI / UK & Europe">NRI / UK & Europe</option>
                     <option value="NRI / Australia & NZ">NRI / Australia & NZ</option>
-                    <option value="Other Indian State (Bengaluru/Mumbai/Delhi)">Other Indian State (Bengaluru/Mumbai/Delhi)</option>
-                    <option value="Tamil Nadu Resident (Busy / Distant)">Tamil Nadu Resident (Busy / Distant)</option>
-                    <option value="Local to Tirupur/Coimbatore">Local to Tirupur/Coimbatore</option>
+                    <option value="Other Indian Metro (Bengaluru/Mumbai/Delhi)">Other Indian Metro (Bengaluru/Mumbai/Delhi)</option>
+                    <option value="Tamil Nadu Resident (Busy/Distant)">Tamil Nadu Resident (Busy/Distant)</option>
+                    <option value="Local (Tirupur / Coimbatore)">Local (Tirupur / Coimbatore)</option>
                   </select>
                 </div>
               </div>
 
+              {/* Enhanced Flexible Location Selection */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-300 mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-neutral-700 mb-1.5 uppercase tracking-wider">
                     Asset Category *
                   </label>
                   <select
                     value={formData.assetType}
                     onChange={(e) => setFormData({ ...formData, assetType: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#F5A623] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none"
                   >
                     <option value="Land & Plots">Land & Plots</option>
                     <option value="Residential House/Villa">Residential House/Villa</option>
@@ -203,61 +205,63 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-300 mb-1.5 uppercase tracking-wider">
-                    Asset Region *
+                  <label className="block text-xs font-semibold text-neutral-700 mb-1.5 uppercase tracking-wider">
+                    Asset Region / State *
                   </label>
                   <select
-                    value={formData.assetLocation}
-                    onChange={(e) => setFormData({ ...formData, assetLocation: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#F5A623] focus:outline-none"
+                    value={formData.assetState}
+                    onChange={(e) => setFormData({ ...formData, assetState: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none"
                   >
-                    <option value="Tirupur">Tirupur</option>
-                    <option value="Coimbatore">Coimbatore</option>
-                    <option value="Palladam">Palladam</option>
-                    <option value="Perundurai / Erode Corridor">Perundurai / Erode Corridor</option>
-                    <option value="Other Western Tamil Nadu">Other Western Tamil Nadu</option>
+                    <option value="Tamil Nadu (Tirupur / Coimbatore)">Tamil Nadu (Tirupur / Coimbatore)</option>
+                    <option value="Tamil Nadu (Chennai & Suburbs)">Tamil Nadu (Chennai & Suburbs)</option>
+                    <option value="Tamil Nadu (Madurai, Trichy, Salem, Erode)">Tamil Nadu (Madurai, Trichy, Salem, Erode)</option>
+                    <option value="Tamil Nadu (All Other Districts)">Tamil Nadu (All Other Districts)</option>
+                    <option value="Karnataka (Bengaluru, Mysuru)">Karnataka (Bengaluru, Mysuru)</option>
+                    <option value="Kerala (Kochi, Trivandrum)">Kerala (Kochi, Trivandrum)</option>
+                    <option value="Maharashtra (Mumbai, Pune)">Maharashtra (Mumbai, Pune)</option>
+                    <option value="Telangana & AP (Hyderabad)">Telangana & AP (Hyderabad)</option>
+                    <option value="Delhi NCR / North India">Delhi NCR / North India</option>
+                    <option value="Other Pan-India Location">Other Pan-India Location</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-300 mb-1.5 uppercase tracking-wider">
-                    Property Status
+                  <label className="block text-xs font-semibold text-neutral-700 mb-1.5 uppercase tracking-wider">
+                    Exact City / Town *
                   </label>
-                  <select
-                    value={formData.propertyStatus}
-                    onChange={(e) => setFormData({ ...formData, propertyStatus: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#F5A623] focus:outline-none"
-                  >
-                    <option value="Vacant / Unoccupied">Vacant / Unoccupied</option>
-                    <option value="Currently Tenanted">Currently Tenanted</option>
-                    <option value="Raw Unfenced Land">Raw Unfenced Land</option>
-                    <option value="Under Renovation/Works">Under Renovation/Works</option>
-                    <option value="Locked Ancestral House">Locked Ancestral House</option>
-                  </select>
+                  <input
+                    type="text"
+                    required
+                    value={formData.exactLocation}
+                    onChange={(e) => setFormData({ ...formData, exactLocation: e.target.value })}
+                    placeholder="e.g. Tirupur, Whitefield, OMR..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none"
+                  />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-neutral-300 mb-1.5 uppercase tracking-wider">
-                  Specific Concerns, Boundary Details, or Special Instructions
+                <label className="block text-xs font-semibold text-neutral-700 mb-1.5 uppercase tracking-wider">
+                  Specific Concerns, Plot Boundaries, or Maintenance Needs
                 </label>
                 <textarea
-                  rows={3}
+                  rows={2}
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  placeholder="e.g. Unoccupied plot in Tirupur. Need to verify boundary stones and clear wild bushes before monsoon..."
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#F5A623] focus:outline-none resize-none"
+                  placeholder="e.g. Unoccupied villa needing monsoon checks, or vacant 2-acre plot needing perimeter fencing verification..."
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none resize-none"
                 />
               </div>
 
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div className="text-[11px] text-neutral-400">
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="text-[11px] text-neutral-500">
                   <Shield className="w-3.5 h-3.5 text-[#F5A623] inline mr-1" />
-                  Your information is treated with strict corporate confidentiality.
+                  Strict owner confidentiality. We operate all over Tamil Nadu & India.
                 </div>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#F5A623] hover:bg-[#E09618] text-black font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-[#F5A623]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#F5A623] hover:bg-[#E09618] text-black font-extrabold text-xs uppercase tracking-wider shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Submit Assessment Request</span>
                   <Send className="w-3.5 h-3.5" />
@@ -270,4 +274,3 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
     </div>
   );
 };
-

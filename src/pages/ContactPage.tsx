@@ -65,10 +65,10 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
               <h2 className="text-2xl font-bold text-neutral-950 font-display">
-                Regional Operating Hub
+                Headquarters & Pan-India Operations
               </h2>
               <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                Our care coordinators operate throughout the industrial, agricultural, and residential zones of Tirupur, Coimbatore, and Western Tamil Nadu.
+                Headquartered in Tirupur & Coimbatore, our care coordinators manage property oversight, inspections, and contractor supervision across all districts of Tamil Nadu and major cities across India.
               </p>
             </div>
 

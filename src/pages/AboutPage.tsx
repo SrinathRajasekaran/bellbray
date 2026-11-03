@@ -101,20 +101,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenAssessment }) => {
               Local Ground Anchor
             </div>
             <h2 className="text-3xl font-extrabold text-neutral-950 font-display tracking-tight">
-              A Trusted Local Presence in the Western Tamil Nadu Corridor
+              Headquartered in Tirupur & Coimbatore — Serving Tamil Nadu & Pan-India
             </h2>
             <p className="text-sm text-neutral-600 leading-relaxed">
-              Western Tamil Nadu — spanning Tirupur, Coimbatore, Palladam, and surrounding economic hubs — is one of South India's prime asset regions. Thousands of families and investors hold agricultural land, residential plots, commercial buildings, and industrial sheds across this zone, while residing in other Indian metros or overseas (USA, Gulf, Europe, Singapore).
+              While our core administrative and executive headquarters is anchored in Tirupur & Coimbatore, Bellbray conducts structured asset care, routine inspections, and contractor oversight across all districts of Tamil Nadu and major asset corridors throughout India (including Bengaluru, Mumbai, Delhi NCR, and Hyderabad).
             </p>
             <p className="text-sm text-neutral-600 leading-relaxed">
-              Bellbray bridges this distance with physical vigilance, vetted contractor networks, and uncompromised oversight. Our inspectors conduct timely, systematic checks with timestamped evidence.
+              Thousands of NRI and overseas families hold valuable agricultural land, residential plots, commercial buildings, and industrial sheds across India, yet cannot be physically present. Bellbray bridges this distance with physical vigilance, vetted contractor networks, and uncompromised oversight.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
               <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200">
-                <div className="text-xs font-mono text-neutral-500">Regional Center</div>
-                <div className="text-sm font-bold text-neutral-950 mt-1">Tirupur, Coimbatore</div>
-                <div className="text-[11px] text-neutral-500">Tamil Nadu, India</div>
+                <div className="text-xs font-mono text-neutral-500">Corporate HQ</div>
+                <div className="text-sm font-bold text-neutral-950 mt-1">Tirupur & Coimbatore</div>
+                <div className="text-[11px] text-neutral-500">All Tamil Nadu & Pan-India</div>
               </div>
               <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200">
                 <div className="text-xs font-mono text-neutral-500">Direct Contact</div>

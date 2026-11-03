@@ -44,7 +44,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAssessment }) => {
                 {BELLBRAY_CONFIG.division}
               </span>
               <span className="text-neutral-400">|</span>
-              <span className="text-neutral-600 font-medium">Tirupur · Coimbatore</span>
+              <span className="text-[#E09618] font-bold">All Over Tamil Nadu & All Over India</span>
             </div>
 
             {/* Main Headline - Matches Brand Flyer: YOUR ASSET in black, OUR CARE in yellow */}
@@ -803,6 +803,32 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAssessment }) => {
         </div>
       </section>
 
+      {/* 9.5. REFERRAL PARTNER PROGRAM HIGHLIGHT */}
+      <section className="py-16 bg-amber-50/60 border-t border-amber-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="bg-white border border-amber-200 rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+            <div className="space-y-2 max-w-xl">
+              <span className="text-xs font-mono font-bold uppercase text-[#E09618] tracking-wider">
+                ★ Bellbray Partner & Associate Network
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-neutral-950 font-display">
+                Know a Property Owner Who Needs Care?
+              </h3>
+              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                Refer property owners or NRI families managing land, homes, or commercial buildings anywhere in Tamil Nadu or across India. Receive formal referral appreciation upon onboarding.
+              </p>
+            </div>
+            <Link
+              to="/referral"
+              className="px-7 py-3.5 rounded-xl bg-neutral-950 hover:bg-[#F5A623] hover:text-black text-white font-extrabold text-xs uppercase tracking-wider transition-all flex items-center gap-2 flex-shrink-0 cursor-pointer shadow-sm"
+            >
+              <span>Explore Referral Program</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* 10. ASSESSMENT & CONTACT ACTION SECTION */}
       <section className="py-20 md:py-28 bg-neutral-900 text-white relative overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-8">
@@ -812,11 +838,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAssessment }) => {
 
           <h2 className="text-4xl sm:text-5xl font-extrabold text-white font-display tracking-tight">
             Connect Your Property With <br />
-            <span className="text-[#F5A623]">Accountable Local Asset Care</span>
+            <span className="text-[#F5A623]">Accountable Asset Care</span>
           </h2>
 
           <p className="text-neutral-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            Whether you own a vacant plot in Tirupur, an ancestral home, a villa in Coimbatore, or a commercial complex, our team is ready to conduct a baseline assessment.
+            Whether you own a vacant plot, residential villa, industrial building, or commercial complex in Tamil Nadu or anywhere across India, our team is ready to conduct a baseline assessment.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
@@ -847,7 +873,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAssessment }) => {
           </div>
 
           <div className="pt-6 text-xs text-neutral-400 font-mono">
-            Operating Headquarters: Tirupur · Coimbatore, Tamil Nadu | Email: bellbraygroup@gmail.com
+            Headquarters: Tirupur & Coimbatore, Tamil Nadu | Serving All Over Tamil Nadu & All Over India | Email: bellbraygroup@gmail.com
           </div>
         </div>
       </section>
