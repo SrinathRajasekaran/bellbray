@@ -1,0 +1,156 @@
+import type { PortfolioData } from '../types';
+
+export const portfolioData: PortfolioData = {
+  personal: {
+    name: 'Srinath Rajasekaran',
+    title: 'Full Stack Engineer & UI Architect',
+    tagline: 'Crafting high-performance digital products and memorable web experiences.',
+    bio: 'Passionate software engineer focused on building clean, fast, and accessible digital solutions. Experienced in scaling modern web applications with React, TypeScript, Node.js, and cloud ecosystems.',
+    location: 'Chennai, India',
+    avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80',
+    availableForHire: true,
+    social: {
+      github: 'https://github.com',
+      linkedin: 'https://linkedin.com',
+      twitter: 'https://twitter.com',
+      email: 'hello@example.com',
+    },
+    stats: [
+      { label: 'Years Experience', value: '3+' },
+      { label: 'Completed Projects', value: '25+' },
+      { label: 'Happy Clients', value: '18+' },
+      { label: 'Open Source Stars', value: '500+' },
+    ],
+  },
+  skills: [
+    {
+      title: 'Frontend Development',
+      skills: [
+        { name: 'React / Next.js', level: 'Advanced' },
+        { name: 'TypeScript', level: 'Advanced' },
+        { name: 'Tailwind CSS', level: 'Expert' },
+        { name: 'Vite / State Mgmt', level: 'Advanced' },
+        { name: 'HTML5 / Modern CSS', level: 'Expert' },
+      ],
+    },
+    {
+      title: 'Backend & APIs',
+      skills: [
+        { name: 'Node.js / Express', level: 'Advanced' },
+        { name: 'PostgreSQL / Prisma', level: 'Proficient' },
+        { name: 'REST & GraphQL APIs', level: 'Advanced' },
+        { name: 'MongoDB / Supabase', level: 'Proficient' },
+        { name: 'Redis / Caching', level: 'Familiar' },
+      ],
+    },
+    {
+      title: 'DevOps & Tooling',
+      skills: [
+        { name: 'Git & GitHub', level: 'Expert' },
+        { name: 'Docker / Containers', level: 'Proficient' },
+        { name: 'CI/CD & Workflows', level: 'Proficient' },
+        { name: 'Vercel / Netlify / AWS', level: 'Advanced' },
+        { name: 'Performance Tuning', level: 'Advanced' },
+      ],
+    },
+    {
+      title: 'UI/UX & Design',
+      skills: [
+        { name: 'Figma to Code', level: 'Advanced' },
+        { name: 'Design Systems', level: 'Advanced' },
+        { name: 'Responsive Design', level: 'Expert' },
+        { name: 'Accessibility (a11y)', level: 'Proficient' },
+      ],
+    },
+  ],
+  projects: [
+    {
+      id: 'aurora-saas',
+      title: 'Aurora AI Analytics Platform',
+      description: 'An AI-driven analytics suite offering automated revenue forecasting, anomaly detection, and interactive visual charts for SaaS companies.',
+      tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Chart.js'],
+      category: 'Fullstack',
+      featured: true,
+      demoUrl: 'https://example.com',
+      githubUrl: 'https://github.com',
+      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80',
+      highlights: [
+        'Real-time streaming charts with sub-100ms response time',
+        'Built dark/light mode dashboard with 99.8% Lighthouse score',
+        'End-to-end type safety across client and server queries',
+      ],
+    },
+    {
+      id: 'flow-commerce',
+      title: 'Flow Commerce Headless Storefront',
+      description: 'Ultra-fast eCommerce experience with edge-cached product search, cart synchronization, and seamless Stripe checkout.',
+      tags: ['React', 'Tailwind CSS', 'Stripe API', 'Zustand'],
+      category: 'Frontend',
+      featured: true,
+      demoUrl: 'https://example.com',
+      githubUrl: 'https://github.com',
+      image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80',
+      highlights: [
+        'Instant client-side optimistic UI updates for cart items',
+        'Dynamic product filtering by price, category, and availability',
+      ],
+    },
+    {
+      id: 'nexus-collab',
+      title: 'Nexus Real-time Workspace',
+      description: 'Collaborative document and canvas editor with multi-cursor multiplayer editing, markdown formatting, and instant export.',
+      tags: ['React', 'WebSocket', 'Node.js', 'Tailwind CSS'],
+      category: 'Fullstack',
+      featured: true,
+      demoUrl: 'https://example.com',
+      githubUrl: 'https://github.com',
+      image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=80',
+      highlights: [
+        'Multi-user concurrent conflict-free real-time synchronization',
+        'Keyboard shortcuts system for rapid workflow productivity',
+      ],
+    },
+    {
+      id: 'zenith-mobile',
+      title: 'Zenith Habit & Health Tracker',
+      description: 'Cross-platform progressive mobile dashboard designed for habit tracking, weekly streaks, and mindful journaling.',
+      tags: ['React', 'PWA', 'Tailwind CSS', 'Dexie.js'],
+      category: 'Frontend',
+      demoUrl: 'https://example.com',
+      githubUrl: 'https://github.com',
+      image: 'https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=800&auto=format&fit=crop&q=80',
+      highlights: [
+        '100% offline-ready with local IndexedDB storage',
+        'Haptic feedback and fluid mobile gesture interactions',
+      ],
+    },
+  ],
+  experiences: [
+    {
+      id: 'exp-1',
+      role: 'Senior Frontend Engineer',
+      company: 'TechFlow Systems',
+      period: '2024 — Present',
+      location: 'Remote',
+      description: 'Leading the front-end architecture for enterprise cloud monitoring dashboards and core design system.',
+      achievements: [
+        'Migrated legacy client portal to Vite and modern React, cutting initial load time by 60%',
+        'Mentored 5 junior engineers and established automated code review workflows',
+      ],
+      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'GraphQL'],
+    },
+    {
+      id: 'exp-2',
+      role: 'Full Stack Developer',
+      company: 'PixelCraft Studios',
+      period: '2022 — 2024',
+      location: 'Hybrid',
+      description: 'Built customer-facing eCommerce web applications and high-conversion landing pages for international brands.',
+      achievements: [
+        'Delivered 14 bespoke web applications on time and with zero critical production bugs',
+        'Implemented headless Shopify & Stripe integrations increasing checkout conversions by 22%',
+      ],
+      technologies: ['React', 'Next.js', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
+    },
+  ],
+};
