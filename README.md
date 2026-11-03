@@ -1,121 +1,99 @@
-# ⚡ Modern Developer & Designer Portfolio
+# 🏢 BELLBRAY — Asset Care Management
 
-A sleek, ultra-fast, and responsive portfolio website built with **React 19**, **TypeScript**, **Vite**, and **Tailwind CSS v4**.
+> **"YOUR ASSET. OUR CARE."**  
+> *We don't just manage properties. We care for assets.*
 
-Designed for effortless customization, high Lighthouse scores, and 1-click deployments to **Vercel**, **Netlify**, or **GitHub Pages**.
-
----
-
-## 🚀 Tech Stack
-
-- **Framework**: [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- **Build Tool**: [Vite 8](https://vite.dev/) (Sub-second HMR & optimized production bundling)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **Icons**: [Lucide React](https://lucide.dev/) + Custom SVG Brand Icons
-- **Fonts**: Plus Jakarta Sans & JetBrains Mono
+Professional, institutional corporate website for **BELLBRAY Asset Care Management**, headquartered in **Avinashi, Tirupur District, Tamil Nadu, India**.
 
 ---
 
-## 💡 Why Vite + React for Portfolios?
+## 🏛️ Brand & Institutional Overview
 
-| Metric / Feature | Vite + React (Static SPA) | Next.js (SSR / Fullstack) |
-| :--- | :--- | :--- |
-| **Hosting Cost** | **100% Free** on Edge CDNs | Free tier, but requires Node/Edge compute |
-| **Cold Starts** | **0ms** (Instant static files) | Potential serverless cold starts |
-| **Build & Dev Speed**| Ultra-fast (< 2s builds) | Heavier webpack/Turbopack overhead |
-| **Deployment Simplicity** | Drag-and-drop `dist` anywhere | Needs SSR/Node-compatible platform |
-| **Maintenance** | Zero backend maintenance | Framework migration/server patching |
-
----
-
-## 🛠️ Project Structure
-
-```text
-bellbray/
-├── public/                 # Static assets (favicons, resume.pdf)
-├── src/
-│   ├── components/         # Reusable UI components
-│   │   ├── icons/          # Custom SVG Brand Icons (GitHub, LinkedIn, X)
-│   │   ├── About.tsx       # Bio, values, and profile highlight
-│   │   ├── Contact.tsx     # Contact details & interactive message form
-│   │   ├── Experience.tsx  # Interactive career timeline
-│   │   ├── Footer.tsx      # Footer, quick links, back-to-top
-│   │   ├── Hero.tsx        # Eye-catching hero section with CTAs
-│   │   ├── Navbar.tsx      # Glassmorphic responsive header
-│   │   ├── Projects.tsx    # Filterable project showcase cards
-│   │   └── Skills.tsx      # Categorized skill badges
-│   ├── data/
-│   │   └── portfolioData.ts # 👈 EDIT ALL YOUR PORTFOLIO CONTENT HERE
-│   ├── types/              # TypeScript types & interfaces
-│   ├── App.tsx             # Root layout component
-│   ├── index.css           # Global Tailwind CSS imports
-│   └── main.tsx            # Application entry point
-├── .github/workflows/      # Automated GitHub Pages CI/CD workflow
-├── netlify.toml            # Netlify deployment configuration
-├── vercel.json             # Vercel deployment configuration
-├── package.json
-└── vite.config.ts
-```
+- **Brand Name**: BELLBRAY
+- **Division**: Bellbray Asset Care Management
+- **Headquarters / Regional Hub**: Avinashi, Tirupur, Coimbatore, Tamil Nadu, India
+- **Direct Phone**: `+91 9500458882`
+- **Core Operating Process**: `WE WATCH. WE CARE. WE COORDINATE. WE REPORT.`
+- **Visual Identity**: Architectural Black (`#0A0A0A`), Crisp White, and Controlled Corporate Yellow Accent (`#F5A623`) inspired by international asset management institutions (JLL, CBRE, Blackstone, BlackRock).
 
 ---
 
-## ⚡ Quick Start
+## 🗺️ Complete Information Architecture & Pages
 
-### 1. Install Dependencies
+1. **Home (`/`)**:
+   - Signature Flyer Hero: `"YOUR ASSET. OUR CARE."`
+   - Primary CTA: *TALK TO BELLBRAY* (`tel:+919500458882`)
+   - Secondary CTA: *REQUEST AN ASSET ASSESSMENT*
+   - Interactive Asset Status Dossier with GPS timestamps
+   - The Asset Ownership Challenge (Answering real owner questions)
+   - Asset Categories Showcase
+   - 4 Levels of Care
+   - 6-Stage Process (Understand, Assess, Plan, Coordinate, Monitor, Report)
+   - Why Bellbray Fiduciary Alignment
+
+2. **About Bellbray (`/about`)**:
+   - Institutional Philosophy, 9 Brand Values
+   - Regional footprint in Avinashi, Tirupur, and the Coimbatore economic corridor
+   - Long-Term Business Group Expansion Verticals (Asset Care active focus; Properties, Construction, Capital, Tech, Ventures, Infrastructure, Hospitality as future vision)
+
+3. **Assets We Care For (`/assets`)**:
+   - **Land & Plot Assets**: Residential layouts, agricultural acreage, vacant plots, highway parcels
+   - **Residential Assets**: Independent bungalows, villas, apartments, unoccupied ancestral homes
+   - **Commercial Assets**: Shops, office complexes, showrooms, business premises
+   - **Industrial Assets**: Factories, textile sheds, warehouses, manufacturing compounds
+   - **Rental Assets**: Neutral tenant condition audits, move-in/out logging
+
+4. **How We Care (`/how-we-care`)**:
+   - The 6-Stage Standard Operating Discipline
+   - 50-Point Physical Condition Checklist
+   - GPS-tagged photographic and video documentation standards
+
+5. **Services (`/services`)**:
+   - Asset Inspection (SVC-01)
+   - Maintenance Coordination (SVC-02)
+   - Property Oversight (SVC-03)
+   - Vendor & Project Coordination (SVC-04)
+   - Rental Property Coordination (SVC-05)
+   - Portfolio Management (SVC-06)
+
+6. **For Owners (`/for-owners`)**:
+   - Dedicated solutions for NRI & Overseas owners (USA, UAE, Singapore, UK, Australia)
+   - Out-of-station owners (Bengaluru, Chennai, Mumbai, Delhi)
+   - Busy professionals, real estate investors, and families managing ancestral properties
+
+7. **Portfolio Care (`/portfolio-care`)**:
+   - LEVEL 01 — **ASSET WATCH**
+   - LEVEL 02 — **ASSET CARE**
+   - LEVEL 03 — **ASSET STEWARDSHIP**
+   - LEVEL 04 — **PORTFOLIO STEWARDSHIP**
+   - Transparent pricing policy (custom scopes based on acreage, location, and frequency)
+
+8. **Insights & Guides (`/insights`)**:
+   - Practical knowledge base on NRI property oversight, boundary protection, and monsoon resilience in Tamil Nadu
+
+9. **Contact & Assessment (`/contact`)**:
+   - Avinashi headquarters address, phone `+91 9500458882`, WhatsApp direct, regional operating coverage, and inquiry form.
+
+---
+
+## 🚀 Running Locally
+
 ```bash
 npm install
-```
-
-### 2. Start Development Server
-```bash
 npm run dev
 ```
-Open your browser at `http://localhost:5173`.
+Open [http://localhost:5173](http://localhost:5173).
 
-### 3. Build for Production
+---
+
+## 📦 Production Build
+
 ```bash
 npm run build
-```
-Creates an optimized production bundle in the `dist/` directory.
-
-### 4. Preview Production Build Locally
-```bash
 npm run preview
 ```
 
----
-
-## 📝 How to Customize Your Content
-
-All data (name, bio, skills, projects, work experience, social links) is centralized in:
-📁 **[`src/data/portfolioData.ts`](./src/data/portfolioData.ts)**
-
-Just update the fields in `portfolioData`:
-- `personal`: Name, role, tagline, bio, location, email, and social links.
-- `skills`: Grouped by category with skill level tags.
-- `projects`: Title, description, tags, preview images, live URLs, and GitHub links.
-- `experiences`: Roles, companies, dates, achievements, and tech stacks.
-
----
-
-## 🌐 Easy Deployment Options
-
-### Option 1: Vercel (Recommended — 1 Click)
-1. Push your project to a GitHub repository.
-2. Go to [vercel.com](https://vercel.com) and click **"Add New Project"**.
-3. Import your repository. Vercel automatically detects Vite!
-4. Click **Deploy**. Done!
-
-### Option 2: Netlify
-1. Connect your repository on [netlify.com](https://netlify.com).
-2. The included `netlify.toml` file will automatically configure:
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-3. Click **Deploy Site**.
-
-### Option 3: GitHub Pages (Free via GitHub Actions)
-1. Push your code to GitHub.
-2. In your GitHub repository:
-   - Go to **Settings** > **Pages**.
-   - Under **Build and deployment** > **Source**, choose **GitHub Actions**.
-3. The workflow located in `.github/workflows/deploy.yml` will automatically build and deploy your site on every push!
+Pre-configured for **1-click deployments** to:
+- **Vercel** (`vercel.json`)
+- **Netlify** (`netlify.toml`)
+- **GitHub Pages** (`.github/workflows/deploy.yml`)
