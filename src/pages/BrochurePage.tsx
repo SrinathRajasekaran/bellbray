@@ -6,7 +6,6 @@ import {
   Phone,
   Mail,
   MapPin,
-  CheckCircle2,
   Globe,
   Home,
   Building,
@@ -14,9 +13,11 @@ import {
   Compass,
   Sparkles,
   ShieldCheck,
-  Wrench,
+  Briefcase,
+  FileCheck,
+  Check,
 } from 'lucide-react';
-import { BELLBRAY_CONFIG } from '../data/bellbrayData';
+import { BELLBRAY_CONFIG, CARE_LEVELS } from '../data/bellbrayData';
 
 export const BrochurePage: React.FC = () => {
   const handlePrint = () => {
@@ -38,7 +39,7 @@ export const BrochurePage: React.FC = () => {
             </Link>
             <div className="h-4 w-px bg-neutral-700 hidden sm:block" />
             <div className="text-xs text-neutral-300 font-mono hidden sm:block">
-              BELLBRAY — Official 4-Page Print-Ready A4 Brochure
+              BELLBRAY — Official 4-Page Corporate A4 Brochure
             </div>
           </div>
 
@@ -60,260 +61,293 @@ export const BrochurePage: React.FC = () => {
       {/* Printable Document Container */}
       <div className="py-6 sm:py-8 print:py-0 print:m-0 flex flex-col items-center">
         {/* ==================================================================== */}
-        {/* PAGE 1: FRONT COVER — GRAPHIC FLYER STYLE (MATCHING MASTER BRAND)    */}
+        {/* PAGE 1: FRONT COVER — HIGH-END INSTITUTIONAL DOSSIER                 */}
         {/* ==================================================================== */}
         <section className="page-a4 bg-white shadow-2xl print:shadow-none mb-8 print:mb-0 relative flex flex-col justify-between overflow-hidden border border-neutral-300 print:border-none">
-          {/* Dynamic Graphic Yellow Accent on Top-Right Corner */}
-          <div className="absolute top-0 right-0 w-44 h-44 bg-gradient-to-bl from-[#F5A623] to-[#FFD700] rounded-bl-[100px] pointer-events-none opacity-90" />
-          <div className="absolute top-0 right-0 w-36 h-36 bg-[#F5A623] rounded-bl-[90px] pointer-events-none" />
+          {/* Top Yellow Rule */}
+          <div className="h-2 w-full bg-[#F5A623]" />
 
-          <div className="p-10 flex-1 flex flex-col justify-between relative z-10">
-            {/* Header: Clean Logo without redundant subtext */}
-            <div className="flex items-start justify-between border-b border-neutral-200 pb-5">
-              <div>
+          <div className="px-9 py-8 flex-1 flex flex-col justify-between">
+            {/* Header: Clean Logo & Executive Badge */}
+            <div className="flex items-center justify-between border-b border-neutral-200 pb-5">
+              <div className="bg-white">
                 <img
                   src="/brand/bellbray-logo.png"
                   alt="BELLBRAY Asset Care Management"
-                  className="h-10 sm:h-11 w-auto object-contain"
+                  className="h-9 sm:h-10 w-auto object-contain"
                 />
               </div>
-              <div className="text-right pr-6">
-                <span className="inline-block px-3 py-1 rounded-full bg-neutral-900 text-[#F5A623] text-[10px] font-mono font-bold tracking-wider uppercase">
-                  All Over India
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#F5A623] animate-pulse" />
+                <span className="px-3 py-1 rounded-md bg-neutral-900 text-[#F5A623] text-[10px] font-mono font-bold tracking-wider uppercase">
+                  Operating All Over India
                 </span>
               </div>
             </div>
 
-            {/* Main Headline & Slogan */}
+            {/* Central Headline Block */}
             <div className="my-auto py-4 space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-amber-50 border border-amber-200 text-amber-900 text-xs font-mono font-bold uppercase tracking-wider">
-                <span className="w-2 h-2 rounded-full bg-[#F5A623]" />
-                Professional Property Care
+                <ShieldCheck className="w-3.5 h-3.5 text-[#E09618]" />
+                Corporate Capability Profile
               </div>
 
-              <h1 className="text-5xl sm:text-6xl font-black font-display tracking-tight text-neutral-950 leading-[1.05]">
-                YOUR ASSET.<br />
-                <span className="text-[#F5A623]">OUR CARE.</span>
-              </h1>
-
-              <div className="w-20 h-1.5 bg-[#F5A623] rounded-full" />
+              <div className="space-y-1">
+                <h1 className="text-5xl sm:text-6xl font-black font-display tracking-tight text-neutral-950 leading-[1.05]">
+                  YOUR ASSET.<br />
+                  <span className="text-[#F5A623]">OUR CARE.</span>
+                </h1>
+                <div className="w-20 h-1.5 bg-[#F5A623] rounded-full" />
+              </div>
 
               <p className="text-xl text-neutral-900 font-bold leading-snug">
-                Professional property care for owners who can't be everywhere.
+                We don’t just manage properties. <span className="text-[#E09618]">We care for assets.</span>
               </p>
 
-              <div className="space-y-2 py-1 text-sm text-neutral-700">
-                <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                  <span><strong>Every visit documented:</strong> Photos and videos sent directly to you.</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                  <span><strong>Maintenance taken care of:</strong> Cleaning, repairs, and vendor supervision.</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                  <span><strong>Honest local partner:</strong> We represent only you. No broker commission.</span>
+              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-xl">
+                Bellbray connects property owners, overseas families, and real estate investors with their physical assets through structured inspections, maintenance coordination, vendor management, and uncompromised reporting across India.
+              </p>
+
+              {/* Architectural Image Feature Card */}
+              <div className="relative aspect-[21/8] rounded-xl overflow-hidden bg-neutral-950 border border-neutral-200 shadow-sm">
+                <img
+                  src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&auto=format&fit=crop&q=80"
+                  alt="Bellbray Architecture and Asset Oversight"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white text-xs">
+                  <span className="font-mono text-[#F5A623] text-[10px] uppercase tracking-wider font-bold">
+                    Systematic Physical Oversight
+                  </span>
+                  <span className="text-[10px] text-neutral-300 font-mono">
+                    Every Visit Documented with Photos
+                  </span>
                 </div>
               </div>
 
-              {/* 4 Asset Types Visual Grid */}
-              <div className="grid grid-cols-4 gap-3 pt-3">
-                <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 text-center space-y-1">
-                  <Compass className="w-6 h-6 text-[#E09618] mx-auto" />
-                  <div className="text-xs font-bold text-neutral-950">Land & Plots</div>
-                  <div className="text-[10px] text-neutral-500">Vacant & Farmland</div>
+              {/* 4 Pillars Card Grid (No empty gaps) */}
+              <div className="grid grid-cols-4 gap-2.5 pt-1">
+                <div className="p-2.5 rounded-lg bg-neutral-50 border border-neutral-200 text-center space-y-0.5">
+                  <div className="text-[9px] font-mono font-bold text-[#E09618] uppercase">Pillar 01</div>
+                  <div className="text-xs font-bold text-neutral-950">Fiduciary Care</div>
+                  <div className="text-[9px] text-neutral-500">Zero broker commissions</div>
                 </div>
-                <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 text-center space-y-1">
-                  <Home className="w-6 h-6 text-[#E09618] mx-auto" />
-                  <div className="text-xs font-bold text-neutral-950">Houses & Villas</div>
-                  <div className="text-[10px] text-neutral-500">Locked & Ancestral</div>
+                <div className="p-2.5 rounded-lg bg-neutral-50 border border-neutral-200 text-center space-y-0.5">
+                  <div className="text-[9px] font-mono font-bold text-[#E09618] uppercase">Pillar 02</div>
+                  <div className="text-xs font-bold text-neutral-950">Checklist Rigor</div>
+                  <div className="text-[9px] text-neutral-500">50-point audit protocol</div>
                 </div>
-                <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 text-center space-y-1">
-                  <Building className="w-6 h-6 text-[#E09618] mx-auto" />
-                  <div className="text-xs font-bold text-neutral-950">Commercial</div>
-                  <div className="text-[10px] text-neutral-500">Shops & Offices</div>
+                <div className="p-2.5 rounded-lg bg-neutral-50 border border-neutral-200 text-center space-y-0.5">
+                  <div className="text-[9px] font-mono font-bold text-[#E09618] uppercase">Pillar 03</div>
+                  <div className="text-xs font-bold text-neutral-950">Photo Proof</div>
+                  <div className="text-[9px] text-neutral-500">GPS & time-stamped logs</div>
                 </div>
-                <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 text-center space-y-1">
-                  <Layers className="w-6 h-6 text-[#E09618] mx-auto" />
-                  <div className="text-xs font-bold text-neutral-950">Industrial</div>
-                  <div className="text-[10px] text-neutral-500">Sheds & Factories</div>
+                <div className="p-2.5 rounded-lg bg-neutral-50 border border-neutral-200 text-center space-y-0.5">
+                  <div className="text-[9px] font-mono font-bold text-[#E09618] uppercase">Pillar 04</div>
+                  <div className="text-xs font-bold text-neutral-950">Active Presence</div>
+                  <div className="text-[9px] text-neutral-500">Local boots on the ground</div>
                 </div>
               </div>
             </div>
 
             {/* Bottom Strip */}
-            <div className="border-t border-neutral-200 pt-4">
-              <div className="flex items-center justify-between text-xs text-neutral-700 font-medium">
-                <div>
-                  <span className="font-bold text-neutral-950">Headquarters:</span> Tirupur, Tamil Nadu
-                </div>
-                <div>
-                  <span className="font-bold text-neutral-950">Operating:</span> All Over India
-                </div>
-                <div className="font-mono text-neutral-950 font-bold">
-                  +91 95004 58882
-                </div>
-              </div>
-              <div className="mt-2 text-center text-[10px] font-mono text-neutral-400">
-                Page 01 of 04 · Official Bellbray Brochure
-              </div>
+            <div className="border-t border-neutral-200 pt-3 flex items-center justify-between text-[11px] text-neutral-600 font-mono">
+              <div>HQ: <strong className="text-neutral-950">Tirupur, Tamil Nadu</strong></div>
+              <div>Tel: <strong className="text-neutral-950 font-bold">+91 95004 58882</strong></div>
+              <div>Web: <strong className="text-neutral-950">bellbray.com</strong></div>
+              <div className="text-neutral-400">Page 01 of 04</div>
             </div>
           </div>
         </section>
 
         {/* ==================================================================== */}
-        {/* PAGE 2: WHY OWNERS NEED US & WHAT WE DO (SIMPLE WORDS)               */}
+        {/* PAGE 2: WHY OWNERS NEED BELLBRAY & THE 4 ASSET VERTICALS             */}
         {/* ==================================================================== */}
         <section className="page-a4 bg-white shadow-2xl print:shadow-none mb-8 print:mb-0 relative flex flex-col justify-between overflow-hidden border border-neutral-300 print:border-none">
-          {/* Top Yellow Bar */}
-          <div className="h-2 w-full bg-[#F5A623]" />
+          <div className="h-2 w-full bg-neutral-950" />
 
-          <div className="p-10 flex-1 flex flex-col justify-between space-y-4">
-            {/* Page Header */}
-            <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
+          <div className="px-9 py-8 flex-1 flex flex-col justify-between space-y-3.5">
+            {/* Header */}
+            <div className="flex items-center justify-between border-b border-neutral-200 pb-2.5">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#F5A623]" />
+                <span className="w-2 h-2 rounded-full bg-[#F5A623]" />
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-900">
                   BELLBRAY Asset Care Management
                 </span>
               </div>
-              <span className="text-[11px] font-mono text-neutral-500">Page 02</span>
+              <span className="text-[10px] font-mono text-neutral-500 uppercase tracking-widest">
+                Section 01 · Assets Under Care
+              </span>
             </div>
 
-            {/* Core Problem - Simple Words */}
-            <div className="space-y-1.5">
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#E09618]">
-                Real Problems We Solve
+            {/* The Real Problem */}
+            <div className="space-y-1">
+              <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E09618]">
+                The Remote Ownership Dilemma
               </div>
-              <h2 className="text-2xl font-black font-display text-neutral-950">
-                Who looks after your property when you are away?
+              <h2 className="text-xl font-black font-display text-neutral-950 leading-tight">
+                Who looks after your property when you are not around?
               </h2>
-              <p className="text-xs text-neutral-700 leading-relaxed">
-                When you live in another town or abroad, it is hard to check your property. Asking friends or relatives can feel awkward. If left unchecked, vacant land attracts garbage dumping or boundary disputes, and locked houses develop water leaks, dampness, or insect damage. Bellbray solves this with regular scheduled visits and clear updates.
+              <p className="text-xs text-neutral-600 leading-relaxed">
+                When property owners reside in other cities or overseas, assets face boundary encroachment, wild weed overgrowth, unauthorized waste dumping, or unaddressed rainwater seepage. Relying on casual favors from relatives causes awkward delays. Bellbray replaces uncertainty with scheduled, documented physical vigilance.
               </p>
             </div>
 
-            {/* What We Care For - 4 Simple Cards */}
+            {/* 3-Way Problem vs Solution Bar */}
+            <div className="grid grid-cols-3 gap-2.5 text-xs">
+              <div className="p-2.5 rounded-lg bg-red-50/60 border border-red-200/80 space-y-0.5">
+                <div className="font-bold text-red-900 text-[11px]">❌ Casual Favors Fail</div>
+                <div className="text-[10px] text-red-700 leading-snug">
+                  Friends & relatives are busy. Unchecked issues compound into costly capital losses.
+                </div>
+              </div>
+              <div className="p-2.5 rounded-lg bg-amber-50/60 border border-amber-200/80 space-y-0.5">
+                <div className="font-bold text-amber-900 text-[11px]">⚠️ Unseen Deterioration</div>
+                <div className="text-[10px] text-amber-700 leading-snug">
+                  Monsoon roof leaks, clogged drains, and weed infestation happen in complete silence.
+                </div>
+              </div>
+              <div className="p-2.5 rounded-lg bg-emerald-50/60 border border-emerald-200/80 space-y-0.5">
+                <div className="font-bold text-emerald-900 text-[11px]">✓ The Bellbray Remedy</div>
+                <div className="text-[10px] text-emerald-800 leading-snug">
+                  Scheduled physical visits, verified contractor oversight, and GPS-stamped photo dossiers.
+                </div>
+              </div>
+            </div>
+
+            {/* 4 Asset Verticals Grid */}
             <div className="space-y-2">
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#E09618]">
-                What We Take Care Of
+              <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E09618]">
+                Asset Verticals
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-xs">
-                {/* 1. Vacant Land */}
+                {/* Land */}
                 <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 space-y-1.5">
-                  <div className="font-bold text-neutral-950 flex items-center gap-1.5">
-                    <Compass className="w-4 h-4 text-[#E09618]" />
-                    <span>1. Land & Plot Care</span>
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-neutral-950 flex items-center gap-1.5">
+                      <Compass className="w-4 h-4 text-[#E09618]" />
+                      <span>Land & Plot Assets</span>
+                    </span>
+                    <span className="text-[9px] font-mono text-neutral-500 uppercase">Plots & Farms</span>
                   </div>
                   <p className="text-[11px] text-neutral-600">
-                    For residential plots, agricultural land, and investment sites.
+                    Residential layouts, agricultural acreage, highway parcels, and investment plots.
                   </p>
                   <ul className="text-[10px] text-neutral-700 space-y-1 pt-1 border-t border-neutral-200">
                     <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600 flex-shrink-0" />
-                      <span>Checking boundary stones and fencing</span>
+                      <Check className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+                      <span>Boundary stone demarcation & fence condition check</span>
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600 flex-shrink-0" />
-                      <span>Preventing illegal waste dumping or trespassing</span>
+                      <Check className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+                      <span>Anti-encroachment & illegal dumping deterrence</span>
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600 flex-shrink-0" />
-                      <span>Cleaning wild bushes and thorn weeds</span>
+                      <Check className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+                      <span>Periodic brush clearing & property signboards</span>
                     </li>
                   </ul>
                 </div>
 
-                {/* 2. Houses & Villas */}
+                {/* Residential */}
                 <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 space-y-1.5">
-                  <div className="font-bold text-neutral-950 flex items-center gap-1.5">
-                    <Home className="w-4 h-4 text-[#E09618]" />
-                    <span>2. Locked Houses & Villas</span>
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-neutral-950 flex items-center gap-1.5">
+                      <Home className="w-4 h-4 text-[#E09618]" />
+                      <span>Residential Assets</span>
+                    </span>
+                    <span className="text-[9px] font-mono text-neutral-500 uppercase">Homes & Villas</span>
                   </div>
                   <p className="text-[11px] text-neutral-600">
-                    For unoccupied independent homes, ancestral houses, and apartments.
+                    Unoccupied villas, ancestral bungalows, independent houses, and locked flats.
                   </p>
                   <ul className="text-[10px] text-neutral-700 space-y-1 pt-1 border-t border-neutral-200">
                     <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600 flex-shrink-0" />
-                      <span>Opening doors/windows for air circulation</span>
+                      <Check className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+                      <span>Interior airing, ventilation & plumbing line flush</span>
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600 flex-shrink-0" />
-                      <span>Flushing taps/toilets to prevent dry pipe blockage</span>
+                      <Check className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+                      <span>Roof water leakage, terrace drainage & damp checks</span>
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600 flex-shrink-0" />
-                      <span>Checking roof leaks after heavy rain</span>
+                      <Check className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+                      <span>Deep cleaning & pest management coordination</span>
                     </li>
                   </ul>
                 </div>
 
-                {/* 3. Commercial Buildings */}
+                {/* Commercial */}
                 <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 space-y-1.5">
-                  <div className="font-bold text-neutral-950 flex items-center gap-1.5">
-                    <Building className="w-4 h-4 text-[#E09618]" />
-                    <span>3. Commercial Buildings</span>
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-neutral-950 flex items-center gap-1.5">
+                      <Building className="w-4 h-4 text-[#E09618]" />
+                      <span>Commercial Premises</span>
+                    </span>
+                    <span className="text-[9px] font-mono text-neutral-500 uppercase">Shops & Offices</span>
                   </div>
                   <p className="text-[11px] text-neutral-600">
-                    For shops, office buildings, complexes, and showrooms.
+                    Office buildings, retail shops, showrooms, and commercial complexes.
                   </p>
                   <ul className="text-[10px] text-neutral-700 space-y-1 pt-1 border-t border-neutral-200">
                     <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600 flex-shrink-0" />
-                      <span>Common area cleaning and security check</span>
+                      <Check className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+                      <span>Common area maintenance & safety audits</span>
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600 flex-shrink-0" />
-                      <span>Tenant entry/exit condition inspection</span>
+                      <Check className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+                      <span>Tenant entry/exit condition inspection dossiers</span>
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600 flex-shrink-0" />
-                      <span>EB bills, water meter, and municipal notices</span>
+                      <Check className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+                      <span>EB bills, water meters & municipal compliance</span>
                     </li>
                   </ul>
                 </div>
 
-                {/* 4. Industrial Sheds */}
+                {/* Industrial */}
                 <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 space-y-1.5">
-                  <div className="font-bold text-neutral-950 flex items-center gap-1.5">
-                    <Layers className="w-4 h-4 text-[#E09618]" />
-                    <span>4. Factories & Sheds</span>
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-neutral-950 flex items-center gap-1.5">
+                      <Layers className="w-4 h-4 text-[#E09618]" />
+                      <span>Industrial & Sheds</span>
+                    </span>
+                    <span className="text-[9px] font-mono text-neutral-500 uppercase">Units & Sheds</span>
                   </div>
                   <p className="text-[11px] text-neutral-600">
-                    For textile units, warehouses, and industrial land plots.
+                    Textile factories, logistics warehouses, and industrial compound plots.
                   </p>
                   <ul className="text-[10px] text-neutral-700 space-y-1 pt-1 border-t border-neutral-200">
                     <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600 flex-shrink-0" />
-                      <span>Checking tin roof sheets and rain gutters</span>
+                      <Check className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+                      <span>Tin roof sheeting, gutter clearing & downpipe checks</span>
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600 flex-shrink-0" />
-                      <span>Compound wall and main gate security</span>
+                      <Check className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+                      <span>Compound security, main gates & fence auditing</span>
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600 flex-shrink-0" />
-                      <span>Quick inspection after storms or heavy rains</span>
+                      <Check className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+                      <span>Rapid emergency presence following seasonal storms</span>
                     </li>
                   </ul>
                 </div>
               </div>
             </div>
 
-            {/* Our Honest Promise Box */}
-            <div className="p-3.5 rounded-xl bg-neutral-950 text-white flex items-center justify-between">
+            {/* Corporate Guarantee Bar */}
+            <div className="p-3 rounded-xl bg-neutral-950 text-white flex items-center justify-between">
               <div className="space-y-0.5">
-                <div className="text-[10px] font-mono text-[#F5A623] uppercase font-bold tracking-wider">
-                  Our Honest Promise
+                <div className="text-[9px] font-mono text-[#F5A623] uppercase font-bold tracking-wider">
+                  The Bellbray Promise
                 </div>
-                <div className="text-xs font-semibold text-neutral-200">
-                  We work only for you. Zero property sales commissions. Zero vendor markups.
+                <div className="text-[11px] font-medium text-neutral-200">
+                  We work only for you. We do not sell properties and take zero broker commissions.
                 </div>
               </div>
-              <ShieldCheck className="w-6 h-6 text-[#F5A623] flex-shrink-0 ml-3" />
+              <ShieldCheck className="w-5 h-5 text-[#F5A623] flex-shrink-0 ml-3" />
             </div>
 
             {/* Footer */}
@@ -326,220 +360,214 @@ export const BrochurePage: React.FC = () => {
         </section>
 
         {/* ==================================================================== */}
-        {/* PAGE 3: SIMPLE CARE PLANS & HOW WE WORK                             */}
+        {/* PAGE 3: 6 CAPABILITIES & 4 LEVELS OF CARE                            */}
         {/* ==================================================================== */}
         <section className="page-a4 bg-white shadow-2xl print:shadow-none mb-8 print:mb-0 relative flex flex-col justify-between overflow-hidden border border-neutral-300 print:border-none">
-          {/* Top Yellow Bar */}
           <div className="h-2 w-full bg-[#F5A623]" />
 
-          <div className="p-10 flex-1 flex flex-col justify-between space-y-4">
-            {/* Page Header */}
-            <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
+          <div className="px-9 py-8 flex-1 flex flex-col justify-between space-y-3.5">
+            {/* Header */}
+            <div className="flex items-center justify-between border-b border-neutral-200 pb-2.5">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#F5A623]" />
+                <span className="w-2 h-2 rounded-full bg-[#F5A623]" />
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-900">
                   BELLBRAY Asset Care Management
                 </span>
               </div>
-              <span className="text-[11px] font-mono text-neutral-500">Page 03</span>
+              <span className="text-[10px] font-mono text-neutral-500 uppercase tracking-widest">
+                Section 02 · Service Capabilities
+              </span>
             </div>
 
-            {/* 4 Simple Plans */}
-            <div className="space-y-2">
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#E09618]">
-                Choose Your Level of Care
+            {/* 6 Capabilities Grid */}
+            <div className="space-y-1.5">
+              <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E09618]">
+                Service Architecture
               </div>
-              <h2 className="text-2xl font-black font-display text-neutral-950">
-                4 Straightforward Care Plans
+              <h2 className="text-xl font-black font-display text-neutral-950">
+                The 6 Specialized Asset Capabilities
               </h2>
 
-              <div className="grid grid-cols-2 gap-3 text-xs">
-                {/* Plan 1 */}
-                <div className="p-3.5 rounded-xl border border-neutral-200 bg-white shadow-xs space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded bg-amber-50 text-[#E09618] font-bold font-mono text-[10px]">
-                      LEVEL 01
-                    </span>
-                    <span className="text-[10px] text-neutral-400 font-mono">Basic</span>
+              <div className="grid grid-cols-3 gap-2 pt-0.5">
+                {[
+                  {
+                    code: 'SVC-01',
+                    title: 'Asset Inspection',
+                    desc: 'Scheduled visits, 50-point condition check, GPS photos & video documentation.',
+                  },
+                  {
+                    code: 'SVC-02',
+                    title: 'Maintenance Care',
+                    desc: 'Plumbing, electrical, structural upkeep, and preventive property servicing.',
+                  },
+                  {
+                    code: 'SVC-03',
+                    title: 'Property Oversight',
+                    desc: 'Boundary checking, fence auditing, trespass deterrence, and municipal notices.',
+                  },
+                  {
+                    code: 'SVC-04',
+                    title: 'Vendor Coordination',
+                    desc: 'Contractor quotation vetting, on-site supervision, and milestone quality checks.',
+                  },
+                  {
+                    code: 'SVC-05',
+                    title: 'Rental Monitoring',
+                    desc: 'Objective condition logs at tenant move-in and exit, lease maintenance audits.',
+                  },
+                  {
+                    code: 'SVC-06',
+                    title: 'Portfolio Governance',
+                    desc: 'Consolidated records, tax tracking, and executive reports for multiple holdings.',
+                  },
+                ].map((s) => (
+                  <div key={s.code} className="p-2.5 rounded-lg bg-neutral-50 border border-neutral-200 space-y-0.5">
+                    <div className="text-[9px] font-mono font-bold text-[#E09618]">{s.code}</div>
+                    <div className="text-xs font-bold text-neutral-950 font-display">{s.title}</div>
+                    <div className="text-[9.5px] text-neutral-600 leading-tight">{s.desc}</div>
                   </div>
-                  <h4 className="text-sm font-extrabold text-neutral-950 font-display">ASSET WATCH</h4>
-                  <p className="text-[11px] text-neutral-600">
-                    Best for vacant land, farmland, and investment plots.
-                  </p>
-                  <ul className="text-[10px] text-neutral-700 space-y-1 pt-1 border-t border-neutral-100">
-                    <li>• Scheduled site visits</li>
-                    <li>• Boundary stones and fence check</li>
-                    <li>• Fresh photos and GPS location sent to you</li>
-                  </ul>
-                </div>
-
-                {/* Plan 2 */}
-                <div className="p-3.5 rounded-xl border-2 border-[#F5A623] bg-amber-50/30 shadow-xs space-y-1.5 relative">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded bg-[#F5A623] text-black font-bold font-mono text-[10px]">
-                      LEVEL 02
-                    </span>
-                    <span className="text-[10px] text-[#E09618] font-bold">Most Popular</span>
-                  </div>
-                  <h4 className="text-sm font-extrabold text-neutral-950 font-display">ASSET CARE</h4>
-                  <p className="text-[11px] text-neutral-600">
-                    Best for locked houses, villas, and apartments.
-                  </p>
-                  <ul className="text-[10px] text-neutral-700 space-y-1 pt-1 border-t border-neutral-200">
-                    <li>• Monthly interior & exterior inspections</li>
-                    <li>• Airing rooms, checking taps and power</li>
-                    <li>• Cleaning and plumbing repairs arranged</li>
-                  </ul>
-                </div>
-
-                {/* Plan 3 */}
-                <div className="p-3.5 rounded-xl border border-neutral-200 bg-white shadow-xs space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded bg-amber-50 text-[#E09618] font-bold font-mono text-[10px]">
-                      LEVEL 03
-                    </span>
-                    <span className="text-[10px] text-neutral-400 font-mono">Full Care</span>
-                  </div>
-                  <h4 className="text-sm font-extrabold text-neutral-950 font-display">ASSET STEWARDSHIP</h4>
-                  <p className="text-[11px] text-neutral-600">
-                    For commercial buildings or active renovations.
-                  </p>
-                  <ul className="text-[10px] text-neutral-700 space-y-1 pt-1 border-t border-neutral-100">
-                    <li>• Frequent site visits and checking</li>
-                    <li>• Managing local workers and painters</li>
-                    <li>• Checking quality before payment</li>
-                  </ul>
-                </div>
-
-                {/* Plan 4 */}
-                <div className="p-3.5 rounded-xl border border-neutral-200 bg-white shadow-xs space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded bg-amber-50 text-[#E09618] font-bold font-mono text-[10px]">
-                      LEVEL 04
-                    </span>
-                    <span className="text-[10px] text-neutral-400 font-mono">Multi-Asset</span>
-                  </div>
-                  <h4 className="text-sm font-extrabold text-neutral-950 font-display">PORTFOLIO STEWARDSHIP</h4>
-                  <p className="text-[11px] text-neutral-600">
-                    For families or investors with 2 or more properties.
-                  </p>
-                  <ul className="text-[10px] text-neutral-700 space-y-1 pt-1 border-t border-neutral-100">
-                    <li>• One dedicated manager for all your assets</li>
-                    <li>• Combined monthly report for all properties</li>
-                    <li>• Priority emergency support</li>
-                  </ul>
-                </div>
+                ))}
               </div>
             </div>
 
-            {/* How It Works - Simple 4 Steps */}
-            <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 space-y-2">
-              <div className="text-[10px] font-mono uppercase tracking-wider font-bold text-neutral-700">
-                How It Works — Simple 4 Steps
+            {/* 4 Levels of Care */}
+            <div className="space-y-1.5">
+              <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E09618]">
+                Engagement Tiers
               </div>
-              <div className="grid grid-cols-4 gap-2 text-center text-xs">
-                <div className="p-2 rounded bg-white border border-neutral-200 space-y-0.5">
-                  <div className="text-xs font-mono font-bold text-[#E09618]">Step 1</div>
-                  <div className="font-bold text-neutral-950 text-[11px]">Tell Us</div>
-                  <div className="text-[9px] text-neutral-500">Call or message your property location</div>
-                </div>
-                <div className="p-2 rounded bg-white border border-neutral-200 space-y-0.5">
-                  <div className="text-xs font-mono font-bold text-[#E09618]">Step 2</div>
-                  <div className="font-bold text-neutral-950 text-[11px]">We Inspect</div>
-                  <div className="text-[9px] text-neutral-500">We do an initial on-site baseline visit</div>
-                </div>
-                <div className="p-2 rounded bg-white border border-neutral-200 space-y-0.5">
-                  <div className="text-xs font-mono font-bold text-[#E09618]">Step 3</div>
-                  <div className="font-bold text-neutral-950 text-[11px]">Pick Plan</div>
-                  <div className="text-[9px] text-neutral-500">Choose how often we check your property</div>
-                </div>
-                <div className="p-2 rounded bg-white border border-neutral-200 space-y-0.5">
-                  <div className="text-xs font-mono font-bold text-[#E09618]">Step 4</div>
-                  <div className="font-bold text-neutral-950 text-[11px]">Get Updates</div>
-                  <div className="text-[9px] text-neutral-500">Receive photos & reports on WhatsApp</div>
-                </div>
+              <h3 className="text-lg font-bold font-display text-neutral-950">
+                4 Progressive Levels of Care
+              </h3>
+
+              <div className="grid grid-cols-2 gap-2.5 text-xs">
+                {CARE_LEVELS.map((lvl) => (
+                  <div
+                    key={lvl.code}
+                    className={`p-3 rounded-xl border ${
+                      lvl.code === 'AC' ? 'border-[#F5A623] bg-amber-50/20 shadow-xs' : 'border-neutral-200 bg-white'
+                    } space-y-1`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[9px] font-mono font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200/60">
+                        {lvl.level}
+                      </span>
+                      <span className="text-[9px] font-mono font-bold text-neutral-400">
+                        {lvl.badge || lvl.code}
+                      </span>
+                    </div>
+                    <h4 className="text-xs font-black text-neutral-950 font-display">{lvl.name}</h4>
+                    <p className="text-[10px] text-neutral-600 leading-snug">{lvl.tagline}</p>
+                    <div className="text-[9px] font-mono text-neutral-500 pt-1 border-t border-neutral-100 truncate">
+                      Best for: {lvl.recommendedFor}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 6-Stage Operating Discipline */}
+            <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 space-y-1.5">
+              <div className="text-[9px] font-mono uppercase tracking-wider font-bold text-neutral-700">
+                Standard Operating Discipline (6 Steps)
+              </div>
+              <div className="grid grid-cols-6 gap-1.5 text-center">
+                {[
+                  { n: '01', t: 'UNDERSTAND', d: 'Owner goals' },
+                  { n: '02', t: 'ASSESS', d: 'Baseline visit' },
+                  { n: '03', t: 'PLAN', d: 'Care calendar' },
+                  { n: '04', t: 'COORDINATE', d: 'Vendor work' },
+                  { n: '05', t: 'MONITOR', d: 'Follow-ups' },
+                  { n: '06', t: 'REPORT', d: 'Photo dossier' },
+                ].map((st) => (
+                  <div key={st.n} className="p-1 rounded bg-white border border-neutral-200">
+                    <div className="text-[8px] font-mono font-bold text-[#E09618]">{st.n}</div>
+                    <div className="text-[9.5px] font-bold text-neutral-950">{st.t}</div>
+                    <div className="text-[7.5px] text-neutral-500">{st.d}</div>
+                  </div>
+                ))}
               </div>
             </div>
 
             {/* Footer */}
             <div className="flex items-center justify-between text-[10px] font-mono text-neutral-500 pt-2 border-t border-neutral-200">
               <span>BELLBRAY Asset Care Management</span>
-              <span>Simple Plans & Process</span>
+              <span>Capabilities & Tiers</span>
               <span>Page 03 of 04</span>
             </div>
           </div>
         </section>
 
         {/* ==================================================================== */}
-        {/* PAGE 4: WHO WE HELP, REFERRAL PROGRAM & CONTACT US                  */}
+        {/* PAGE 4: TARGET CLIENTELE, REFERRAL PROGRAM & CONTACT DOSSIER         */}
         {/* ==================================================================== */}
         <section className="page-a4 bg-white shadow-2xl print:shadow-none mb-8 print:mb-0 relative flex flex-col justify-between overflow-hidden border border-neutral-300 print:border-none">
-          {/* Top Yellow Bar */}
           <div className="h-2 w-full bg-[#F5A623]" />
 
-          <div className="p-10 flex-1 flex flex-col justify-between space-y-4">
-            {/* Page Header */}
-            <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
+          <div className="px-9 py-8 flex-1 flex flex-col justify-between space-y-3.5">
+            {/* Header */}
+            <div className="flex items-center justify-between border-b border-neutral-200 pb-2.5">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#F5A623]" />
+                <span className="w-2 h-2 rounded-full bg-[#F5A623]" />
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-900">
                   BELLBRAY Asset Care Management
                 </span>
               </div>
-              <span className="text-[11px] font-mono text-neutral-500">Page 04</span>
+              <span className="text-[10px] font-mono text-neutral-500 uppercase tracking-widest">
+                Section 03 · Engagement & Hub
+              </span>
             </div>
 
-            {/* Who We Help */}
+            {/* Who We Serve */}
             <div className="space-y-1.5">
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#E09618]">
-                Who We Help
+              <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E09618]">
+                Target Clientele
               </div>
-              <h2 className="text-2xl font-black font-display text-neutral-950">
-                Made for Property Owners Across India
+              <h2 className="text-xl font-black font-display text-neutral-950">
+                Designed for Responsible Asset Owners
               </h2>
 
-              <div className="grid grid-cols-2 gap-2.5 text-xs">
-                <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 space-y-1">
-                  <div className="font-bold text-neutral-950 flex items-center gap-1.5">
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <div className="p-2.5 rounded-lg bg-neutral-50 border border-neutral-200 space-y-0.5">
+                  <div className="font-bold text-neutral-950 flex items-center gap-1.5 text-[11px]">
                     <Globe className="w-3.5 h-3.5 text-[#E09618]" />
-                    <span>NRI & Overseas Owners</span>
+                    <span>NRI & Overseas Property Owners</span>
                   </div>
-                  <p className="text-[10px] text-neutral-600">
-                    Living in UAE, USA, Singapore, UK, Australia, needing trusted boots on the ground.
+                  <p className="text-[10px] text-neutral-600 leading-snug">
+                    Living in UAE, USA, UK, Singapore, Australia, needing trusted boots on the ground.
                   </p>
                 </div>
-                <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 space-y-1">
-                  <div className="font-bold text-neutral-950 flex items-center gap-1.5">
+                <div className="p-2.5 rounded-lg bg-neutral-50 border border-neutral-200 space-y-0.5">
+                  <div className="font-bold text-neutral-950 flex items-center gap-1.5 text-[11px]">
                     <MapPin className="w-3.5 h-3.5 text-[#E09618]" />
-                    <span>Living in Other Cities</span>
+                    <span>Out-of-Station Owners</span>
                   </div>
-                  <p className="text-[10px] text-neutral-600">
-                    Living in Bengaluru, Chennai, Mumbai, or Delhi, unable to visit every weekend.
+                  <p className="text-[10px] text-neutral-600 leading-snug">
+                    Residing in Bengaluru, Mumbai, Chennai, or Delhi NCR, unable to make tiring weekend trips.
                   </p>
                 </div>
-                <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 space-y-1">
-                  <div className="font-bold text-neutral-950 flex items-center gap-1.5">
-                    <Wrench className="w-3.5 h-3.5 text-[#E09618]" />
-                    <span>Busy Working Professionals</span>
+                <div className="p-2.5 rounded-lg bg-neutral-50 border border-neutral-200 space-y-0.5">
+                  <div className="font-bold text-neutral-950 flex items-center gap-1.5 text-[11px]">
+                    <Briefcase className="w-3.5 h-3.5 text-[#E09618]" />
+                    <span>Busy Executives & Investors</span>
                   </div>
-                  <p className="text-[10px] text-neutral-600">
-                    Doctors, business owners, and executives with no time to supervise repairmen.
+                  <p className="text-[10px] text-neutral-600 leading-snug">
+                    Professionals with zero time to haggle with local labor or inspect empty sites.
                   </p>
                 </div>
-                <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 space-y-1">
-                  <div className="font-bold text-neutral-950 flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#E09618]" />
-                    <span>Inherited Family Lands</span>
+                <div className="p-2.5 rounded-lg bg-neutral-50 border border-neutral-200 space-y-0.5">
+                  <div className="font-bold text-neutral-950 flex items-center gap-1.5 text-[11px]">
+                    <FileCheck className="w-3.5 h-3.5 text-[#E09618]" />
+                    <span>Inherited Estate Trustees</span>
                   </div>
-                  <p className="text-[10px] text-neutral-600">
-                    Keeping family properties documented, clear, and well-maintained without disputes.
+                  <p className="text-[10px] text-neutral-600 leading-snug">
+                    Families requiring shared, objective third-party proof to preserve ancestral assets peacefully.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Referral Partner Program - Simple & Attractive */}
-            <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5">
+            {/* Referral Partner Program */}
+            <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-[#E09618]" />
@@ -547,66 +575,66 @@ export const BrochurePage: React.FC = () => {
                     Referral Partner Program
                   </span>
                 </div>
-                <span className="text-[10px] font-mono text-amber-900 bg-white px-2 py-0.5 rounded border border-amber-200 font-bold">
+                <span className="text-[9px] font-mono text-amber-900 bg-white px-2 py-0.5 rounded border border-amber-200 font-bold">
                   Earn Up to ₹25,000 / Referral
                 </span>
               </div>
               <p className="text-[10px] text-neutral-700 leading-relaxed">
-                Do you know friends, clients, or relatives with vacant plots or locked houses? Connect them with Bellbray. When they onboard with any care plan, we send you a formal referral reward.
+                We collaborate with Chartered Accountants, Real Estate Legal Counsel, Architects, and NRI community leaders. Refer property owners in need of institutional asset care and receive a formal referral honorarium upon agreement onboarding.
               </p>
             </div>
 
-            {/* Official Contact Box */}
-            <div className="p-4 rounded-2xl bg-neutral-950 text-white space-y-3">
-              <div className="flex items-center justify-between border-b border-neutral-800 pb-2.5">
+            {/* Official Executive Contact Dossier */}
+            <div className="p-4 rounded-xl bg-neutral-950 text-white space-y-3">
+              <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
                 <div>
-                  <div className="text-[10px] font-mono text-[#F5A623] uppercase font-bold tracking-wider">
-                    Official Headquarters
+                  <div className="text-[9px] font-mono text-[#F5A623] uppercase font-bold tracking-wider">
+                    Corporate Headquarters
                   </div>
                   <div className="text-sm font-bold text-white font-display">
                     Tirupur, Tamil Nadu, India
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-[10px] font-mono text-neutral-400 uppercase">Operating</div>
+                  <div className="text-[9px] font-mono text-neutral-400 uppercase">Operating Reach</div>
                   <div className="text-xs font-bold text-[#F5A623] font-mono">ALL OVER INDIA</div>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2 text-xs font-mono">
                 <div className="space-y-0.5">
-                  <div className="text-[9px] text-neutral-400 uppercase">Direct Phone</div>
+                  <div className="text-[8.5px] text-neutral-400 uppercase">Direct Phone</div>
                   <div className="text-white font-bold flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-[#F5A623]" />
+                    <Phone className="w-3 h-3 text-[#F5A623]" />
                     <span>{BELLBRAY_CONFIG.contact.phoneDisplay}</span>
                   </div>
                 </div>
                 <div className="space-y-0.5">
-                  <div className="text-[9px] text-neutral-400 uppercase">WhatsApp (24/7 for NRIs)</div>
+                  <div className="text-[8.5px] text-neutral-400 uppercase">WhatsApp Coordination</div>
                   <div className="text-emerald-400 font-bold">
-                    +91 95004 58882
+                    +91 95004 58882 (24/7 for NRIs)
                   </div>
                 </div>
                 <div className="space-y-0.5">
-                  <div className="text-[9px] text-neutral-400 uppercase">Official Email</div>
+                  <div className="text-[8.5px] text-neutral-400 uppercase">Official Email</div>
                   <div className="text-white font-bold flex items-center gap-1.5 truncate">
-                    <Mail className="w-3.5 h-3.5 text-[#F5A623]" />
+                    <Mail className="w-3 h-3 text-[#F5A623]" />
                     <span className="truncate">{BELLBRAY_CONFIG.contact.email}</span>
                   </div>
                 </div>
                 <div className="space-y-0.5">
-                  <div className="text-[9px] text-neutral-400 uppercase">Website</div>
+                  <div className="text-[8.5px] text-neutral-400 uppercase">Official Web Portal</div>
                   <div className="text-[#F5A623] font-bold">bellbray.com</div>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-neutral-800 text-[8.5px] text-neutral-400 leading-tight">
-                <strong>Note:</strong> Bellbray Asset Care Management provides property inspections, maintenance coordination, and care oversight. We are not a real estate sales broker.
+              <div className="pt-2 border-t border-neutral-800 text-[8px] text-neutral-400 leading-tight">
+                <strong>Corporate Notice:</strong> Bellbray Asset Care Management provides independent property inspection, maintenance coordination, and asset oversight services. Bellbray is not a property brokerage or financial advisory.
               </div>
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between text-[10px] font-mono text-neutral-500 pt-2 border-t border-neutral-200">
+            <div className="flex items-center justify-between text-[10px] font-mono text-neutral-500 pt-1.5 border-t border-neutral-200">
               <span>© {new Date().getFullYear()} BELLBRAY Asset Care Management</span>
               <span>Headquarters: Tirupur, Tamil Nadu | All Over India</span>
               <span>Page 04 of 04</span>
