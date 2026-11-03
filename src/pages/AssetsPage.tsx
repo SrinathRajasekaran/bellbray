@@ -127,7 +127,7 @@ export const AssetsPage: React.FC<AssetsPageProps> = ({ onOpenAssessment }) => {
                     Request Assessment for {asset.name}
                   </button>
                   <span className="text-xs text-neutral-500 font-mono">
-                    Structured physical visits across Tirupur & Coimbatore
+                    Structured physical visits all over India
                   </span>
                 </div>
               </div>

@@ -104,14 +104,14 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ onOpenAssessment }) 
                 {activeArticle.title}
               </h2>
               <div className="text-xs text-neutral-500 font-mono">
-                Published by Bellbray Research · Tirupur & Coimbatore Corridor
+                Published by Bellbray Research · Tirupur Operational Headquarters
               </div>
             </div>
 
             <div className="text-sm text-neutral-700 leading-relaxed space-y-4">
               <p className="text-base text-neutral-950 font-semibold">{activeArticle.excerpt}</p>
               <p>
-                Property ownership across the Coimbatore-Tirupur industrial corridor represents immense long-term value, yet physical distance creates operational blind spots. When owners depend on ad-hoc phone calls or informal favors, minor issues compound into severe capital losses.
+                Property ownership across India represents immense long-term value, yet physical distance creates operational blind spots. When owners depend on ad-hoc phone calls or informal favors, minor issues compound into severe capital losses.
               </p>
               <p>
                 Whether it is invasive thorny bush growth on vacant land, unchecked rainwater leakage across roof terraces, or tenant disputes over wear and tear, structured third-party documentation acts as the ultimate safeguard for your real estate equity.

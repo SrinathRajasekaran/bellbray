@@ -64,16 +64,17 @@ export const BELLBRAY_CONFIG = {
     phoneDisplay: '+91 95004 58882',
     whatsapp: '919500458882',
     email: 'bellbraygroup@gmail.com',
-    headquarters: 'Tirupur & Coimbatore, Tamil Nadu, India',
-    address: 'Headquarters: Tirupur & Coimbatore, Tamil Nadu — Serving All Over Tamil Nadu & All Over India',
-    operatingScope: 'All Over Tamil Nadu & Pan-India Operations',
+    headquarters: 'Tirupur, Tamil Nadu, India',
+    address: 'Headquarters: Tirupur, Tamil Nadu — Operating All Over India',
+    operatingScope: 'All Over India',
     operatingRegions: [
-      'Tamil Nadu (All Districts: Coimbatore, Tirupur, Chennai, Madurai, Salem, Trichy, Erode, etc.)',
-      'Karnataka (Bengaluru, Mysuru, Hubli)',
-      'Kerala (Kochi, Trivandrum, Kozhikode)',
-      'Maharashtra (Mumbai, Pune, Nashik)',
-      'Telangana & AP (Hyderabad, Vijayawada)',
-      'Delhi NCR & Pan-India Coverage',
+      'All Over India',
+      'Tamil Nadu',
+      'Karnataka',
+      'Kerala',
+      'Maharashtra',
+      'Delhi NCR',
+      'Telangana & Andhra Pradesh',
     ],
     hours: 'Monday – Saturday: 9:00 AM – 7:00 PM IST',
   },
@@ -171,7 +172,7 @@ export const ASSET_CATEGORIES: AssetCategory[] = [
     name: 'Industrial Assets',
     tagline: 'Heavy-duty monitoring for factories, warehouses, and industrial sheds.',
     description:
-      'Located in industrial hubs like Tirupur and Coimbatore, factories and industrial plots require specialized security oversight, structural weatherproofing, and rapid response to roof, drain, or compound issues.',
+      'Factories and industrial plots require specialized security oversight, structural weatherproofing, and rapid response to roof, drain, or compound issues.',
     image:
       'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1000&auto=format&fit=crop&q=80',
     subtypes: [
@@ -316,7 +317,7 @@ export const SERVICE_CATEGORIES: ServiceItem[] = [
     title: 'Portfolio Management',
     shortDesc: 'Centralized oversight, unified records, and consolidated reporting for multiple assets.',
     longDesc:
-      'For investors and families with multiple holdings across Tirupur, Coimbatore, and Western Tamil Nadu, Bellbray centralizes property logs, inspection calendars, and maintenance records under one unified governance model.',
+      'For investors and families with multiple holdings across India, Bellbray centralizes property logs, inspection calendars, and maintenance records under one unified governance model.',
     deliverables: [
       'Single consolidated monthly or quarterly executive summary',
       'Centralized asset register including tax dates, utilities, and vendor histories',
@@ -388,7 +389,7 @@ export const CARE_LEVELS: CareLevel[] = [
     badge: 'Enterprise & Family Office',
     tagline: 'Coordinated oversight of multiple properties through centralized management and reporting.',
     scopeSummary:
-      'Institutional governance designed for investors and family trusts with multiple property holdings across the Western Tamil Nadu industrial and residential belt.',
+      'Institutional governance designed for investors and family trusts with multiple property holdings across India.',
     recommendedFor: 'Multi-asset owners, industrial groups, family estates with 3+ properties.',
     keyFeatures: [
       'Unified portfolio dashboard with synchronized asset files',
@@ -477,7 +478,7 @@ export const TARGET_OWNERS: OwnerSegment[] = [
       'Local municipal notices or electricity disruptions go unnoticed',
     ],
     bellbraySolution:
-      'A single point of contact in Tirupur/Coimbatore who visits your asset on schedule, oversees contractors, and keeps you fully informed.',
+      'A dedicated asset coordinator who visits your asset on schedule, oversees contractors, and keeps you fully informed all over India.',
     iconName: 'Compass',
   },
   {
@@ -558,7 +559,7 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     date: 'February 2026',
     readTime: '6 min read',
     excerpt:
-      'A practical guide to preserving boundary integrity, avoiding illegal waste dumping, and maintaining municipal compliance for land plots in the Coimbatore-Tirupur corridor.',
+      'A practical guide to preserving boundary integrity, avoiding illegal waste dumping, and maintaining municipal compliance for land plots across India.',
     keyTakeaways: [
       'Survey stone documentation with GPS stamps provides undeniable historical evidence',
       'Periodic brush clearance deters trespassers and signals active ownership to the neighborhood',

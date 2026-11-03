@@ -153,7 +153,7 @@ export const HowWeCarePage: React.FC<HowWeCarePageProps> = ({ onOpenAssessment }
           Experience Structured Asset Care
         </h2>
         <p className="text-neutral-600 text-sm max-w-xl mx-auto">
-          Start by scheduling an initial baseline assessment with our team in Tirupur & Coimbatore. We will review your property and define a customized care scope.
+          Start by scheduling an initial baseline assessment with our team. We will review your property and define a customized care scope anywhere in India.
         </p>
         <div className="pt-2">
           <button

@@ -4,8 +4,8 @@
 > *We don't just manage properties. We care for assets.*
 
 Professional, institutional asset care website for **BELLBRAY Asset Care Management**.  
-**Headquarters**: Tirupur & Coimbatore, Tamil Nadu, India  
-**Operational Scope**: All Over Tamil Nadu & All Over India
+**Headquarters**: Tirupur, Tamil Nadu, India  
+**Operational Scope**: All Over India
 
 ---
 
@@ -13,8 +13,8 @@ Professional, institutional asset care website for **BELLBRAY Asset Care Managem
 
 - **Brand Name**: BELLBRAY
 - **Division**: Bellbray Asset Care Management
-- **Headquarters**: Tirupur & Coimbatore, Tamil Nadu, India
-- **Operational Scope**: Pan-India & Tamil Nadu Wide (Chennai, Bengaluru, Mumbai, Delhi NCR, Hyderabad, etc.)
+- **Headquarters**: Tirupur, Tamil Nadu, India
+- **Operational Scope**: All Over India
 - **Direct Phone**: `+91 9500458882`
 - **Email**: `bellbraygroup@gmail.com`
 - **Core Operating Process**: `WE WATCH. WE CARE. WE COORDINATE. WE REPORT.`
@@ -37,7 +37,7 @@ Professional, institutional asset care website for **BELLBRAY Asset Care Managem
 
 2. **About Bellbray (`/about`)**:
    - Institutional Philosophy, 9 Brand Values
-   - Regional headquarters in Tirupur & Coimbatore with nationwide operational reach
+   - Operational headquarters in Tirupur, Tamil Nadu with nationwide operational reach
    - 4 Institutional Pillars (Fiduciary Alignment, Checklist Rigor, Photographic Proof, Responsive Presence)
 
 3. **Assets We Care For (`/assets`)**:
@@ -81,7 +81,7 @@ Professional, institutional asset care website for **BELLBRAY Asset Care Managem
    - Practical knowledge base on NRI property oversight, boundary protection, and monsoon resilience.
 
 10. **Contact & Hub (`/contact`)**:
-    - Headquarters in Tirupur & Coimbatore, direct phone `+91 9500458882`, email `bellbraygroup@gmail.com`, WhatsApp direct, and Pan-India inquiry form.
+    - Headquarters in Tirupur, Tamil Nadu, direct phone `+91 9500458882`, email `bellbraygroup@gmail.com`, WhatsApp direct, and inquiry form.
 
 ---
 

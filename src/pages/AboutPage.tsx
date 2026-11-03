@@ -77,34 +77,34 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenAssessment }) => {
         </div>
       </section>
 
-      {/* 3. Regional Operating Anchor: Tirupur & Coimbatore */}
+      {/* 3. Operational Headquarters: Tirupur, Tamil Nadu */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 relative aspect-square rounded-2xl overflow-hidden bg-neutral-100 border border-neutral-200 shadow-sm">
             <img
               src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=800&auto=format&fit=crop&q=80"
-              alt="Tirupur Coimbatore Regional Landscape"
+              alt="Tirupur Tamil Nadu Operational Headquarters"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6">
               <div className="text-xs font-mono text-[#F5A623]">OPERATIONAL HEADQUARTERS</div>
               <div className="text-xl font-bold text-white font-display mt-1">
-                Tirupur & Coimbatore
+                Tirupur, Tamil Nadu
               </div>
-              <div className="text-xs text-neutral-300 mt-1">Tamil Nadu, India</div>
+              <div className="text-xs text-neutral-300 mt-1">Operating All Over India</div>
             </div>
           </div>
 
           <div className="lg:col-span-7 space-y-6">
             <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#F5A623]">
-              Local Ground Anchor
+              Operational Anchor
             </div>
             <h2 className="text-3xl font-extrabold text-neutral-950 font-display tracking-tight">
-              Headquartered in Tirupur & Coimbatore — Serving Tamil Nadu & Pan-India
+              Headquartered in Tirupur, Tamil Nadu — Operating All Over India
             </h2>
             <p className="text-sm text-neutral-600 leading-relaxed">
-              While our core administrative and executive headquarters is anchored in Tirupur & Coimbatore, Bellbray conducts structured asset care, routine inspections, and contractor oversight across all districts of Tamil Nadu and major asset corridors throughout India (including Bengaluru, Mumbai, Delhi NCR, and Hyderabad).
+              Headquartered in Tirupur, Tamil Nadu, Bellbray conducts structured asset care, routine inspections, maintenance coordination, and contractor oversight all over India.
             </p>
             <p className="text-sm text-neutral-600 leading-relaxed">
               Thousands of NRI and overseas families hold valuable agricultural land, residential plots, commercial buildings, and industrial sheds across India, yet cannot be physically present. Bellbray bridges this distance with physical vigilance, vetted contractor networks, and uncompromised oversight.
@@ -113,8 +113,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenAssessment }) => {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
               <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200">
                 <div className="text-xs font-mono text-neutral-500">Corporate HQ</div>
-                <div className="text-sm font-bold text-neutral-950 mt-1">Tirupur & Coimbatore</div>
-                <div className="text-[11px] text-neutral-500">All Tamil Nadu & Pan-India</div>
+                <div className="text-sm font-bold text-neutral-950 mt-1">Tirupur, Tamil Nadu</div>
+                <div className="text-[11px] text-neutral-500 font-semibold text-[#E09618]">All Over India</div>
               </div>
               <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200">
                 <div className="text-xs font-mono text-neutral-500">Direct Contact</div>
@@ -165,7 +165,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenAssessment }) => {
               },
               {
                 title: 'Responsive Presence',
-                desc: 'Direct physical proximity in Tirupur and Coimbatore allows fast response following weather events or emergencies.',
+                desc: 'Headquartered in Tirupur, Tamil Nadu with swift operational dispatch across India for weather events, routine upkeep, or emergencies.',
               },
             ].map((pillar, idx) => (
               <div
@@ -192,7 +192,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenAssessment }) => {
           Partner With a Responsible Asset Care Partner
         </h2>
         <p className="text-neutral-600 text-sm max-w-xl mx-auto">
-          Contact our Tirupur & Coimbatore management team for an introductory discussion or request a baseline property assessment.
+          Contact our asset management team for an introductory discussion or request a baseline property assessment.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
           <button

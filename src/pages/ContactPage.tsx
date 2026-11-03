@@ -15,7 +15,7 @@ export const ContactPage: React.FC = () => {
     name: '',
     phone: '',
     email: '',
-    location: 'Tirupur',
+    location: 'Tirupur, Tamil Nadu',
     assetType: 'Land & Plots',
     message: '',
   });
@@ -53,7 +53,7 @@ export const ContactPage: React.FC = () => {
             Contact <span className="text-[#F5A623]">BELLBRAY</span>
           </h1>
           <p className="text-lg text-neutral-600 leading-relaxed font-normal">
-            Connect directly with our asset management team in Tirupur & Coimbatore. We provide objective guidance on property oversight, scheduled inspections, and maintenance coordination.
+            Connect directly with our asset management team in Tirupur, Tamil Nadu. We provide objective guidance on property oversight, scheduled inspections, and maintenance coordination all over India.
           </p>
         </div>
       </section>
@@ -65,10 +65,10 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
               <h2 className="text-2xl font-bold text-neutral-950 font-display">
-                Headquarters & Pan-India Operations
+                Headquarters & All Over India Operations
               </h2>
               <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                Headquartered in Tirupur & Coimbatore, our care coordinators manage property oversight, inspections, and contractor supervision across all districts of Tamil Nadu and major cities across India.
+                Headquartered in Tirupur, Tamil Nadu, our care coordinators manage property oversight, inspections, and contractor supervision all over India.
               </p>
             </div>
 
@@ -152,7 +152,7 @@ export const ContactPage: React.FC = () => {
                   </div>
                 </div>
                 <div className="text-[11px] text-neutral-500 pl-13">
-                  Tirupur & Coimbatore, Tamil Nadu, India
+                  Tirupur, Tamil Nadu, India
                 </div>
               </div>
 
@@ -254,11 +254,14 @@ export const ContactPage: React.FC = () => {
                         onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                         className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none"
                       >
-                        <option value="Tirupur">Tirupur</option>
-                        <option value="Coimbatore">Coimbatore</option>
-                        <option value="Palladam">Palladam</option>
-                        <option value="Perundurai / Erode">Perundurai / Erode</option>
-                        <option value="Other Tamil Nadu">Other Tamil Nadu</option>
+                        <option value="Tirupur, Tamil Nadu">Tirupur, Tamil Nadu (HQ)</option>
+                        <option value="Tamil Nadu (All Districts)">Tamil Nadu (All Districts)</option>
+                        <option value="Karnataka (Bengaluru & beyond)">Karnataka (Bengaluru & beyond)</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Maharashtra (Mumbai / Pune)">Maharashtra (Mumbai / Pune)</option>
+                        <option value="Delhi NCR">Delhi NCR</option>
+                        <option value="Telangana / Andhra Pradesh">Telangana / Andhra Pradesh</option>
+                        <option value="Other State / All Over India">Other State / All Over India</option>
                       </select>
                     </div>
                   </div>

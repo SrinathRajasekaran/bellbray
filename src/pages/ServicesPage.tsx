@@ -102,7 +102,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenAssessment }) 
                     Inquire About {svc.title}
                   </button>
                   <span className="text-[11px] font-mono text-neutral-500">
-                    Tirupur · Coimbatore Hub
+                    Operating All Over India
                   </span>
                 </div>
               </div>

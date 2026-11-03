@@ -290,7 +290,7 @@ export const ReferralPage: React.FC = () => {
                       required
                       value={formData.assetLocation}
                       onChange={(e) => setFormData({ ...formData, assetLocation: e.target.value })}
-                      placeholder="e.g. Coimbatore, Tirupur, Chennai..."
+                      placeholder="e.g. Tirupur, Bengaluru, Chennai..."
                       className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none"
                     />
                   </div>
@@ -350,7 +350,7 @@ export const ReferralPage: React.FC = () => {
             <div className="p-4 rounded-2xl bg-white border border-neutral-200 space-y-1.5 shadow-sm">
               <h4 className="font-bold text-neutral-950">Can I refer assets anywhere in India?</h4>
               <p className="text-neutral-600 leading-relaxed">
-                Yes! While our headquarters is in Tirupur & Coimbatore, our asset care coordination operates all over Tamil Nadu and major economic corridors across India.
+                Yes! While our headquarters is in Tirupur, Tamil Nadu, our asset care coordination operates all over India.
               </p>
             </div>
           </div>

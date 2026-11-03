@@ -19,7 +19,7 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
     email: '',
     ownerLocation: 'NRI / Living Abroad',
     assetType: preselectedAssetType || 'Land & Plots',
-    assetState: 'Tamil Nadu (Tirupur / Coimbatore)',
+    assetState: 'Tirupur, Tamil Nadu (HQ)',
     exactLocation: '',
     propertyStatus: 'Vacant / Unoccupied',
     careLevelPreference: 'Recommend the best level for me',
@@ -78,7 +78,7 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
               <div className="font-semibold text-neutral-950 flex items-center gap-1.5">
                 <Shield className="w-4 h-4 text-[#F5A623]" /> Next Operational Steps:
               </div>
-              <div>1. Our coordinator will review the location details across our Tamil Nadu & Pan-India network.</div>
+              <div>1. Our coordinator will review the location details across our All Over India network.</div>
               <div>2. We will contact you via WhatsApp / Phone ({formData.phone}) within 24 hours.</div>
               <div>3. A baseline on-site audit protocol will be scheduled.</div>
             </div>
@@ -105,7 +105,7 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
             <div className="mb-5 border-b border-neutral-100 pb-4">
               <div className="inline-flex items-center gap-2 text-[#E09618] text-xs font-mono font-bold uppercase tracking-wider mb-1">
                 <span className="w-2 h-2 rounded-full bg-[#F5A623]" />
-                All Over Tamil Nadu & Pan-India Coverage
+                All Over India Coverage
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight text-neutral-950">
                 Request an Asset Assessment
@@ -178,7 +178,7 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
                     <option value="NRI / Australia & NZ">NRI / Australia & NZ</option>
                     <option value="Other Indian Metro (Bengaluru/Mumbai/Delhi)">Other Indian Metro (Bengaluru/Mumbai/Delhi)</option>
                     <option value="Tamil Nadu Resident (Busy/Distant)">Tamil Nadu Resident (Busy/Distant)</option>
-                    <option value="Local (Tirupur / Coimbatore)">Local (Tirupur / Coimbatore)</option>
+                    <option value="Local (Tirupur / Tamil Nadu)">Local (Tirupur / Tamil Nadu)</option>
                   </select>
                 </div>
               </div>
@@ -213,16 +213,14 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
                     onChange={(e) => setFormData({ ...formData, assetState: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none"
                   >
-                    <option value="Tamil Nadu (Tirupur / Coimbatore)">Tamil Nadu (Tirupur / Coimbatore)</option>
-                    <option value="Tamil Nadu (Chennai & Suburbs)">Tamil Nadu (Chennai & Suburbs)</option>
-                    <option value="Tamil Nadu (Madurai, Trichy, Salem, Erode)">Tamil Nadu (Madurai, Trichy, Salem, Erode)</option>
-                    <option value="Tamil Nadu (All Other Districts)">Tamil Nadu (All Other Districts)</option>
+                    <option value="Tirupur, Tamil Nadu (HQ)">Tirupur, Tamil Nadu (HQ)</option>
+                    <option value="Tamil Nadu (All Districts)">Tamil Nadu (All Districts)</option>
                     <option value="Karnataka (Bengaluru, Mysuru)">Karnataka (Bengaluru, Mysuru)</option>
                     <option value="Kerala (Kochi, Trivandrum)">Kerala (Kochi, Trivandrum)</option>
                     <option value="Maharashtra (Mumbai, Pune)">Maharashtra (Mumbai, Pune)</option>
                     <option value="Telangana & AP (Hyderabad)">Telangana & AP (Hyderabad)</option>
                     <option value="Delhi NCR / North India">Delhi NCR / North India</option>
-                    <option value="Other Pan-India Location">Other Pan-India Location</option>
+                    <option value="Other State / All Over India">Other State / All Over India</option>
                   </select>
                 </div>
 
@@ -257,7 +255,7 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="text-[11px] text-neutral-500">
                   <Shield className="w-3.5 h-3.5 text-[#F5A623] inline mr-1" />
-                  Strict owner confidentiality. We operate all over Tamil Nadu & India.
+                  Strict owner confidentiality. We operate all over India.
                 </div>
                 <button
                   type="submit"

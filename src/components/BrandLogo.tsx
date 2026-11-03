@@ -18,18 +18,18 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         <img
           src="/brand/bellbray-icon.png"
           alt="BELLBRAY"
-          className="h-9 sm:h-10 w-auto object-contain transition-transform group-hover:scale-105"
+          className="h-7 sm:h-8 w-auto object-contain transition-transform group-hover:scale-105"
         />
       </Link>
     );
   }
 
-  // Tightly-cropped transparent logo with proportional responsive sizing
+  // Refined proportions: sleek, balanced, not overly big on desktop or mobile
   const heightClasses = {
-    sm: 'h-7 sm:h-8',
-    md: 'h-8 sm:h-10 md:h-11',
-    lg: 'h-11 sm:h-13 md:h-14',
-    hero: 'h-14 sm:h-16 md:h-20',
+    sm: 'h-5 sm:h-6',
+    md: 'h-6 sm:h-7 md:h-7.5', // ~26px mobile, ~28px tablet, ~30px desktop: perfectly balanced with navigation items
+    lg: 'h-8 sm:h-9',
+    hero: 'h-10 sm:h-12',
   };
 
   return (
@@ -37,7 +37,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       <img
         src="/brand/bellbray-logo.png"
         alt="BELLBRAY Asset Care Management"
-        className={`${heightClasses[size]} w-auto max-w-[210px] sm:max-w-[280px] md:max-w-none object-contain transition-transform group-hover:scale-[1.01]`}
+        className={`${heightClasses[size]} w-auto object-contain transition-transform group-hover:scale-[1.01]`}
       />
     </Link>
   );

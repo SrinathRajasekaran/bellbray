@@ -105,12 +105,12 @@ export const PortfolioCarePage: React.FC<PortfolioCarePageProps> = ({ onOpenAsse
               Transparent, Customized Service Scopes Without Invented Flat Rates
             </h3>
             <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-              Bellbray does not publish generic or artificial pricing tables. Every asset in Tamil Nadu is unique in terms of geographic accessibility, perimeter scale, structural condition, utility complexity, and owner requirements.
+              Bellbray does not publish generic or artificial pricing tables. Every asset across India is unique in terms of geographic accessibility, perimeter scale, structural condition, utility complexity, and owner requirements.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-neutral-600">
               <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200">
                 <strong className="text-neutral-950 block mb-1">Pricing Factors:</strong>
-                Asset classification (Land, Villa, Commercial, Industrial), location accessibility in Tirupur/Coimbatore, and physical plot acreage / building sq. ft.
+                Asset classification (Land, Villa, Commercial, Industrial), location accessibility across India, and physical plot acreage / building sq. ft.
               </div>
               <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200">
                 <strong className="text-neutral-950 block mb-1">Scope & Frequency:</strong>

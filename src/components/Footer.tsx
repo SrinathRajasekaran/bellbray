@@ -117,24 +117,24 @@ export const Footer: React.FC = () => {
             Operational Coverage
           </div>
           <p className="text-xs text-neutral-400 leading-relaxed">
-            Headquartered in Tirupur & Coimbatore, serving asset owners across:
+            Headquartered in Tirupur, Tamil Nadu, serving property owners nationwide:
           </p>
           <div className="space-y-1.5 font-mono text-[11px] text-neutral-300">
             <div className="flex items-center gap-1.5 text-white">
               <span className="w-1.5 h-1.5 rounded-full bg-[#F5A623]" />
-              Tirupur & Coimbatore (HQ Hub)
+              HQ: Tirupur, Tamil Nadu
             </div>
             <div className="flex items-center gap-1.5 text-white">
               <span className="w-1.5 h-1.5 rounded-full bg-[#F5A623]" />
-              All Over Tamil Nadu
-            </div>
-            <div className="flex items-center gap-1.5 text-neutral-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F5A623]" />
-              Pan-India Asset Operations
+              All Over India Operations
             </div>
             <div className="flex items-center gap-1.5 text-neutral-400">
               <span className="w-1.5 h-1.5 rounded-full bg-neutral-600" />
-              Bengaluru, Mumbai, Delhi, Hyderabad
+              Tamil Nadu, Karnataka, Kerala
+            </div>
+            <div className="flex items-center gap-1.5 text-neutral-400">
+              <span className="w-1.5 h-1.5 rounded-full bg-neutral-600" />
+              Maharashtra, Delhi NCR & Pan-India
             </div>
           </div>
           <div className="pt-2 text-[11px] text-neutral-400">
@@ -149,7 +149,7 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#F5A623]" />
             <span>
-              © {new Date().getFullYear()} BELLBRAY Asset Care Management. All rights reserved. Operating across Tamil Nadu & All Over India.
+              © {new Date().getFullYear()} BELLBRAY Asset Care Management. All rights reserved. Headquarters: Tirupur, Tamil Nadu | Operating All Over India.
             </span>
           </div>
 

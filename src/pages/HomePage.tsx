@@ -41,10 +41,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAssessment }) => {
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-neutral-100 border border-neutral-200 text-xs font-mono text-neutral-700">
               <span className="w-2 h-2 rounded-full bg-[#F5A623] animate-pulse" />
               <span className="font-semibold text-neutral-900 tracking-wider uppercase">
-                {BELLBRAY_CONFIG.division}
+                HQ: TIRUPUR, TAMIL NADU
               </span>
               <span className="text-neutral-400">|</span>
-              <span className="text-[#E09618] font-bold">All Over Tamil Nadu & All Over India</span>
+              <span className="text-[#E09618] font-bold">ALL OVER INDIA</span>
             </div>
 
             {/* Main Headline - Matches Brand Flyer: YOUR ASSET in black, OUR CARE in yellow */}
@@ -231,7 +231,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAssessment }) => {
                 </div>
                 <h3 className="text-base font-bold text-neutral-950 font-display">Local Ground Anchor</h3>
                 <p className="text-xs text-neutral-600 leading-relaxed">
-                  Headquartered in Tirupur and operating across Coimbatore and Western Tamil Nadu, we provide rapid physical presence.
+                  Headquartered in Tirupur, Tamil Nadu and operating all over India, we provide rapid physical presence and systematic oversight.
                 </p>
               </div>
             </div>
@@ -781,8 +781,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAssessment }) => {
                   desc: 'Built on structured inspection checklists inspired by international facility management institutions.',
                 },
                 {
-                  title: 'Local Operational Anchor in Tirupur & Coimbatore',
-                  desc: 'Direct physical proximity allows our field coordinators to reach your asset quickly following storms, emergencies, or municipal notices.',
+                  title: 'Operational Headquarters in Tirupur, Tamil Nadu',
+                  desc: 'Direct operational anchor in Tirupur, Tamil Nadu allows our coordinators to dispatch reliably all over India following weather events, emergencies, or routine cycles.',
                 },
               ].map((item, idx) => (
                 <div
@@ -873,7 +873,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAssessment }) => {
           </div>
 
           <div className="pt-6 text-xs text-neutral-400 font-mono">
-            Headquarters: Tirupur & Coimbatore, Tamil Nadu | Serving All Over Tamil Nadu & All Over India | Email: bellbraygroup@gmail.com
+            Headquarters: Tirupur, Tamil Nadu | Operating All Over India | Email: bellbraygroup@gmail.com
           </div>
         </div>
       </section>
