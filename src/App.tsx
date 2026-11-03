@@ -1,26 +1,72 @@
+import { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { Skills } from './components/Skills';
-import { Projects } from './components/Projects';
-import { Experience } from './components/Experience';
-import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { AssessmentModal } from './components/AssessmentModal';
+import { HomePage } from './pages/HomePage';
+import { AboutPage } from './pages/AboutPage';
+import { AssetsPage } from './pages/AssetsPage';
+import { HowWeCarePage } from './pages/HowWeCarePage';
+import { ServicesPage } from './pages/ServicesPage';
+import { ForOwnersPage } from './pages/ForOwnersPage';
+import { PortfolioCarePage } from './pages/PortfolioCarePage';
+import { InsightsPage } from './pages/InsightsPage';
+import { ContactPage } from './pages/ContactPage';
+
+// Helper to scroll to top whenever the route changes
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
+
+  return null;
+}
 
 export function App() {
+  const [isAssessmentOpen, setIsAssessmentOpen] = useState(false);
+  const [selectedAssetType, setSelectedAssetType] = useState<string>('');
+
+  const handleOpenAssessment = (assetType?: string) => {
+    setSelectedAssetType(assetType || '');
+    setIsAssessmentOpen(true);
+  };
+
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
-      <Navbar />
-      <main className="flex-1">
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <Router>
+      <ScrollToTop />
+      <div className="min-h-screen bg-[#0A0A0A] text-slate-100 flex flex-col font-sans selection:bg-[#F5A623] selection:text-black">
+        {/* Navigation Bar */}
+        <Navbar onOpenAssessment={() => handleOpenAssessment()} />
+
+        {/* Page Routes */}
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<HomePage onOpenAssessment={handleOpenAssessment} />} />
+            <Route path="/about" element={<AboutPage onOpenAssessment={() => handleOpenAssessment()} />} />
+            <Route path="/assets" element={<AssetsPage onOpenAssessment={handleOpenAssessment} />} />
+            <Route path="/how-we-care" element={<HowWeCarePage onOpenAssessment={() => handleOpenAssessment()} />} />
+            <Route path="/services" element={<ServicesPage onOpenAssessment={handleOpenAssessment} />} />
+            <Route path="/for-owners" element={<ForOwnersPage onOpenAssessment={() => handleOpenAssessment()} />} />
+            <Route path="/portfolio-care" element={<PortfolioCarePage onOpenAssessment={handleOpenAssessment} />} />
+            <Route path="/insights" element={<InsightsPage onOpenAssessment={() => handleOpenAssessment()} />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<HomePage onOpenAssessment={handleOpenAssessment} />} />
+          </Routes>
+        </main>
+
+        {/* Global Footer */}
+        <Footer />
+
+        {/* Asset Assessment Modal */}
+        <AssessmentModal
+          isOpen={isAssessmentOpen}
+          onClose={() => setIsAssessmentOpen(false)}
+          preselectedAssetType={selectedAssetType}
+        />
+      </div>
+    </Router>
   );
 }
 
