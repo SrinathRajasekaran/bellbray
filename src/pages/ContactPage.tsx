@@ -224,7 +224,7 @@ export const ContactPage: React.FC = () => {
                         required
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+91 95004 58882"
+                        placeholder="+91 80723 28211"
                         className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:border-[#F5A623] focus:bg-white focus:outline-none"
                       />
                     </div>

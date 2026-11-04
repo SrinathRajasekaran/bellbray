@@ -118,7 +118,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenAssessment }) => {
               </div>
               <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200">
                 <div className="text-xs font-mono text-neutral-500">Direct Contact</div>
-                <div className="text-sm font-bold text-neutral-950 mt-1 font-mono">+91 95004 58882</div>
+                <div className="text-sm font-bold text-neutral-950 mt-1 font-mono">+91 80723 28211</div>
                 <div className="text-[11px] text-neutral-500">Mon–Sat: 9AM – 7PM IST</div>
               </div>
               <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200">

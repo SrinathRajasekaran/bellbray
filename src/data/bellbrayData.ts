@@ -60,9 +60,9 @@ export const BELLBRAY_CONFIG = {
     'Bellbray is a professional asset care management partner that connects property owners with their assets through structured inspections, maintenance coordination, responsible oversight and transparent reporting.',
   corePromise: 'WE WATCH. WE CARE. WE COORDINATE. WE REPORT.',
   contact: {
-    phone: '+91 9500458882',
-    phoneDisplay: '+91 95004 58882',
-    whatsapp: '919500458882',
+    phone: '+91 8072328211',
+    phoneDisplay: '+91 80723 28211',
+    whatsapp: '918072328211',
     email: 'bellbraygroup@gmail.com',
     headquarters: 'Tirupur, Tamil Nadu, India',
     address: 'Headquarters: Tirupur, Tamil Nadu — Operating All Over India',

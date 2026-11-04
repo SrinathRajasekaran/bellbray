@@ -154,7 +154,7 @@ export const BrochurePage: React.FC = () => {
             {/* Bottom Strip */}
             <div className="border-t border-neutral-200 pt-3 flex items-center justify-between text-[11px] text-neutral-600 font-mono">
               <div>HQ: <strong className="text-neutral-950">Tirupur, Tamil Nadu</strong></div>
-              <div>Tel: <strong className="text-neutral-950 font-bold">+91 95004 58882</strong></div>
+              <div>Tel: <strong className="text-neutral-950 font-bold">+91 80723 28211</strong></div>
               <div>Web: <strong className="text-neutral-950">bellbray.com</strong></div>
               <div className="text-neutral-400">Page 01 of 04</div>
             </div>
@@ -612,7 +612,7 @@ export const BrochurePage: React.FC = () => {
                 <div className="space-y-0.5">
                   <div className="text-[8.5px] text-neutral-400 uppercase">WhatsApp Coordination</div>
                   <div className="text-emerald-400 font-bold">
-                    +91 95004 58882 (24/7 for NRIs)
+                    +91 80723 28211 (24/7 for NRIs)
                   </div>
                 </div>
                 <div className="space-y-0.5">

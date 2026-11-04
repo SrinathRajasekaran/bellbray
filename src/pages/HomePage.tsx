@@ -858,7 +858,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAssessment }) => {
               className="px-7 py-4 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-white font-extrabold text-xs uppercase tracking-wider transition-all flex items-center gap-2 font-mono"
             >
               <Phone className="w-4 h-4 text-[#F5A623]" />
-              <span>Call +91 95004 58882</span>
+              <span>Call {BELLBRAY_CONFIG.contact.phoneDisplay}</span>
             </a>
 
             <a

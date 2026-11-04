@@ -54,12 +54,17 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-fade-in overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-white border border-neutral-200 rounded-3xl shadow-2xl p-5 sm:p-8 my-6 text-neutral-900">
-        {/* Close Button */}
+    <div
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-sm animate-fade-in overflow-y-auto"
+    >
+      <div className="relative w-full max-w-2xl bg-white border border-neutral-200 rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-8 my-4 sm:my-8 text-neutral-900">
+        {/* Close Button — High visibility, easy to tap on all mobile screens */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full text-neutral-400 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer"
+          className="absolute top-3 right-3 sm:top-5 sm:right-5 p-2 rounded-full bg-neutral-100 hover:bg-neutral-200 active:scale-95 border border-neutral-200 text-neutral-700 hover:text-neutral-950 transition-all cursor-pointer shadow-sm z-30 flex items-center justify-center"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
@@ -253,17 +258,26 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
               </div>
 
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div className="text-[11px] text-neutral-500">
+                <div className="text-[11px] text-neutral-500 text-center sm:text-left">
                   <Shield className="w-3.5 h-3.5 text-[#F5A623] inline mr-1" />
                   Strict owner confidentiality. We operate all over India.
                 </div>
-                <button
-                  type="submit"
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#F5A623] hover:bg-[#E09618] text-black font-extrabold text-xs uppercase tracking-wider shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <span>Submit Assessment Request</span>
-                  <Send className="w-3.5 h-3.5" />
-                </button>
+                <div className="flex items-center gap-2 w-full sm:w-auto">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="w-1/3 sm:w-auto px-4 py-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="submit"
+                    className="flex-1 sm:w-auto px-6 py-3 rounded-xl bg-[#F5A623] hover:bg-[#E09618] text-black font-extrabold text-xs uppercase tracking-wider shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>Submit Request</span>
+                    <Send className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
             </form>
           </div>
