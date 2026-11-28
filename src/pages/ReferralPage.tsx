@@ -57,12 +57,12 @@ export const ReferralPage: React.FC = () => {
             <Sparkles className="w-4 h-4 text-[#F5A623]" />
             Bellbray Partner & Associate Network
           </div>
-          <h1 className="text-4xl sm:text-6xl font-black font-display tracking-tight text-neutral-950">
+          <h1 className="text-4xl sm:text-6xl font-bold font-display text-neutral-950">
             Refer an Asset Owner. <br />
             <span className="text-[#F5A623]">Earn With Bellbray.</span>
           </h1>
-          <p className="text-lg text-neutral-600 leading-relaxed font-normal">
-            Do you know property owners, NRI friends, or families who need reliable local oversight for their land, homes, or commercial buildings in Tamil Nadu or across India? Introduce them to Bellbray and receive formal referral appreciation.
+          <p className="text-base sm:text-lg font-subheading text-neutral-600 leading-relaxed">
+            Know NRI families or property owners needing local care in India? Introduce them to Bellbray and receive formal referral appreciation.
           </p>
         </div>
       </section>
@@ -93,8 +93,8 @@ export const ReferralPage: React.FC = () => {
             },
             {
               step: '03',
-              title: 'Receive Referral Honorarium',
-              desc: 'Upon successful agreement, you receive a formal referral bonus or recurring appreciation payout directly into your account.',
+              title: 'Receive Referral Payout',
+              desc: 'Once the owner signs up for a care plan, you receive a referral reward or ongoing payout directly to your bank account.',
             },
           ].map((item) => (
             <div
@@ -336,7 +336,7 @@ export const ReferralPage: React.FC = () => {
               Referral Program FAQs
             </h2>
             <p className="text-xs text-neutral-600">
-              Clear policies for our referrers and institutional associates.
+              Clear policies for referrers and business partners.
             </p>
           </div>
 

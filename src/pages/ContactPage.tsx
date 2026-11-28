@@ -49,11 +49,11 @@ export const ContactPage: React.FC = () => {
             <span className="w-2 h-2 rounded-full bg-[#F5A623]" />
             Operating Headquarters & Communication
           </div>
-          <h1 className="text-4xl sm:text-6xl font-black font-display tracking-tight text-neutral-950">
+          <h1 className="text-4xl sm:text-6xl font-bold font-display text-neutral-950">
             Contact <span className="text-[#F5A623]">BELLBRAY</span>
           </h1>
-          <p className="text-lg text-neutral-600 leading-relaxed font-normal">
-            Connect directly with our asset management team in Tirupur, Tamil Nadu. We provide objective guidance on property oversight, scheduled inspections, and maintenance coordination all over India.
+          <p className="text-base sm:text-lg font-subheading text-neutral-600 leading-relaxed">
+            Connect with our Tirupur headquarters for scheduled inspections, maintenance coordination, and asset oversight across India.
           </p>
         </div>
       </section>
@@ -178,13 +178,13 @@ export const ContactPage: React.FC = () => {
             <div className="bg-white border border-neutral-200 rounded-3xl p-6 sm:p-10 text-neutral-900 shadow-sm">
               <div className="border-b border-neutral-100 pb-4 mb-6">
                 <span className="text-xs font-mono text-[#E09618] uppercase font-bold">
-                  Send Formal Inquiry
+                  Send an Inquiry
                 </span>
-                <h3 className="text-2xl font-bold font-display mt-1 text-neutral-950">
+                <h3 className="text-2xl font-bold font-subheading mt-1 text-neutral-950">
                   Connect with Bellbray
                 </h3>
                 <p className="text-xs text-neutral-500 mt-1">
-                  Submit details about your asset. Our team will review and reply with structured options.
+                  Share details about your property. Our team will review and get back with clear care options.
                 </p>
               </div>
 
@@ -301,7 +301,7 @@ export const ContactPage: React.FC = () => {
                     type="submit"
                     className="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-[#F5A623] hover:bg-[#E09618] text-black font-extrabold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
                   >
-                    <span>Transmit Inquiry</span>
+                    <span>Send Inquiry</span>
                     <Send className="w-3.5 h-3.5" />
                   </button>
                 </form>

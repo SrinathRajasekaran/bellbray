@@ -18,13 +18,13 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ onOpenAssessment }) 
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#F5A623]">
             <span className="w-2 h-2 rounded-full bg-[#F5A623]" />
-            Asset Stewardship Knowledge Base
+            Asset Care Guides
           </div>
-          <h1 className="text-4xl sm:text-6xl font-black font-display tracking-tight text-neutral-950">
+          <h1 className="text-4xl sm:text-6xl font-bold font-display text-neutral-950">
             Insights & <span className="text-[#F5A623]">Owner Guides</span>
           </h1>
-          <p className="text-lg text-neutral-600 leading-relaxed font-normal">
-            Operational perspectives, risk mitigation strategies, and practical checklists for property owners, overseas families, and real estate investors in Tamil Nadu.
+          <p className="text-base sm:text-lg font-subheading text-neutral-600 leading-relaxed">
+            Practical checklists and risk-mitigation guides for property owners and NRI families across India.
           </p>
         </div>
       </section>
@@ -58,7 +58,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ onOpenAssessment }) 
 
                 <div className="space-y-2 pt-2 border-t border-neutral-100">
                   <div className="text-[11px] font-mono text-neutral-900 uppercase font-bold">
-                    Key Stewardship Takeaways:
+                    Key Takeaways:
                   </div>
                   <ul className="space-y-1.5 text-xs text-neutral-700">
                     {article.keyTakeaways.map((takeaway, i) => (
@@ -114,7 +114,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ onOpenAssessment }) 
                 Property ownership across India represents immense long-term value, yet physical distance creates operational blind spots. When owners depend on ad-hoc phone calls or informal favors, minor issues compound into severe capital losses.
               </p>
               <p>
-                Whether it is invasive thorny bush growth on vacant land, unchecked rainwater leakage across roof terraces, or tenant disputes over wear and tear, structured third-party documentation acts as the ultimate safeguard for your real estate equity.
+                Whether it is wild weed growth on vacant land, unnoticed rainwater leaks on terraces, or disputes over wear and tear, clear third-party photo reports protect your property value.
               </p>
               
               <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2">

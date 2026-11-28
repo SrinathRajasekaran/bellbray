@@ -75,7 +75,7 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
             <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-600 mx-auto flex items-center justify-center">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="text-2xl font-bold font-display text-neutral-950">Assessment Request Received</h3>
+            <h3 className="text-2xl font-bold font-subheading text-neutral-950">Assessment Request Received</h3>
             <p className="text-neutral-600 text-sm max-w-md mx-auto leading-relaxed">
               Thank you, <strong className="text-neutral-950">{formData.ownerName}</strong>. Your property assessment details for <strong className="text-neutral-950">{formData.exactLocation || formData.assetState}</strong> have been logged.
             </p>

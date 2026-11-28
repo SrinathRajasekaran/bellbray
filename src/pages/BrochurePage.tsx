@@ -39,7 +39,7 @@ export const BrochurePage: React.FC = () => {
             </Link>
             <div className="h-4 w-px bg-neutral-700 hidden sm:block" />
             <div className="text-xs text-neutral-300 font-mono hidden sm:block">
-              BELLBRAY — Official 4-Page Corporate A4 Brochure
+              BELLBRAY | Official 4-Page Corporate A4 Brochure
             </div>
           </div>
 
